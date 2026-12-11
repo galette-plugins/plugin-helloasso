@@ -25,7 +25,7 @@ Najprej prenesite vtičnik:
 * [Pridobite najnovejši vtičnik
   HelloAsso!](https://github.com/galette-plugins/plugin-helloasso/releases/latest)
 * [Pridobite nočno gradnjo vtičnika
-  HelloAsso!](https://github.com/galette-plugins/plugin-helloasso/releases/tag/nightly)
+  HelloAsso!](https://galette.eu/download/plugins/galette-plugin-helloasso-dev.tar.bz2)
 
 Ekstrahirajte preneseni arhiv v imenik Galette `plugins`. Na primer v sistemu
 Linux (zamenjava *{url}* in *{version}* z ustreznima vrednostma):

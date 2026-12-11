@@ -25,7 +25,7 @@ Najprije preuzmite dodatak:
 * [Preuzmite najnoviji dodatak
   HelloAsso!](https://github.com/galette-plugins/plugin-helloasso/releases/latest)
 * [Preuzmite noćnu razvojnu verziju dodatka
-  HelloAsso!](https://github.com/galette-plugins/plugin-helloasso/releases/tag/nightly)
+  HelloAsso!](https://galette.eu/download/plugins/galette-plugin-helloasso-dev.tar.bz2)
 
 Raspakirajte preuzetu arhivu u Galetteovu mapu `plugins`. Primjerice, na Linuxu
 (zamijenite *{url}* i *{version}* odgovarajućim vrijednostima):
