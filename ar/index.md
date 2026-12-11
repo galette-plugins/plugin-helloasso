@@ -25,7 +25,7 @@ First of all, download the plugin:
 * [Get latest HelloAsso
   plugin!](https://github.com/galette-plugins/plugin-helloasso/releases/latest)
 * [Get HelloAsso plugin nightly
-  build!](https://github.com/galette-plugins/plugin-helloasso/releases/tag/nightly)
+  build!](https://galette.eu/download/plugins/galette-plugin-helloasso-dev.tar.bz2)
 
 Extract the downloaded archive into Galette `plugins` directory. For example, on
 Linux (replacing *{url}* and *{version}* with the corresponding values):
