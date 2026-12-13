@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: translations@galette.eu\n"
 "POT-Creation-Date: 2026-10-08 12:13+0200\n"
-"PO-Revision-Date: 2026-09-30 19:03+0000\n"
-"Last-Translator: Johan Cwiklinski <trasher@x-tnd.be>\n"
+"PO-Revision-Date: 2026-12-13 10:58+0000\n"
+"Last-Translator: bracodev <brayan262@gmail.com>\n"
 "Language-Team: Spanish <https://hosted.weblate.org/projects/galette/plugins-"
 "helloasso/es/>\n"
 "Language: es\n"
@@ -17,11 +17,11 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.10.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: ../lib/GaletteHelloasso/Controllers/HelloassoController.php:60
 msgid "HelloAsso payment"
-msgstr ""
+msgstr "PAGO con Galette"
 
 #: ../lib/GaletteHelloasso/Controllers/HelloassoController.php:69
 msgid ""
@@ -29,26 +29,31 @@ msgid ""
 "logged) while loading Helloasso settings from the database.<br/>Please "
 "report the issue to the staff."
 msgstr ""
+"<strong>El pago no pudo realizarse</strong>: Se produjo un error "
+"(registrado) al cargar las configuraciones de Galette desde la base de "
+"datos.<br/>Comuníquese con el personal sobre este problema."
 
 #: ../lib/GaletteHelloasso/Controllers/HelloassoController.php:70
 msgid "Our apologies for the annoyance."
-msgstr ""
+msgstr "Lamento las molestias."
 
 #: ../lib/GaletteHelloasso/Controllers/HelloassoController.php:77
 msgid ""
 "Helloasso details have not been defined. Please ask an administrator to add "
 "them in the plugin's settings."
 msgstr ""
+"Detalles de Helloasso no definidos. Por favor, solicita a un administrador "
+"que los añada en las configuraciones del plugin."
 
 #: ../lib/GaletteHelloasso/Controllers/HelloassoController.php:105
 #: ../templates/default/helloasso_form.html.twig:96
 msgid "You have to select an option."
-msgstr ""
+msgstr "Tienes que seleccionar una opción."
 
 #: ../lib/GaletteHelloasso/Controllers/HelloassoController.php:120
 #: ../templates/default/helloasso_form.html.twig:102
 msgid "Please enter an amount."
-msgstr ""
+msgstr "Por favor, introduce una cantidad."
 
 #: ../lib/GaletteHelloasso/Controllers/HelloassoController.php:132
 #: ../templates/default/helloasso_form.html.twig:105
@@ -56,49 +61,53 @@ msgid ""
 "The amount you've entered is lower than the minimum amount for the selected "
 "option. Please choose another option or change the amount."
 msgstr ""
+"La cantidad que has introducido es inferior al importe mínimo para la opción "
+"seleccionada. Por favor, elige otra opción o cambia la cantidad."
 
 #: ../lib/GaletteHelloasso/Controllers/HelloassoController.php:156
 msgid "An error occurred redirecting to the checkout form."
-msgstr ""
+msgstr "Ha ocurrido un error al redirigirte al formulario de pago."
 
 #: ../lib/GaletteHelloasso/Controllers/HelloassoController.php:231
 #: ../lib/GaletteHelloasso/PluginGaletteHelloasso.php:55
 msgid "Helloasso History"
-msgstr ""
+msgstr "Historial de Galette"
 
 #: ../lib/GaletteHelloasso/Controllers/HelloassoController.php:313
 msgid "Helloasso Settings"
-msgstr ""
+msgstr "Configuración de Helloasso"
 
 #: ../lib/GaletteHelloasso/Controllers/HelloassoController.php:372
 msgid "Helloasso settings have been saved."
-msgstr ""
+msgstr "Configuración de Helloasso guardada."
 
 #: ../lib/GaletteHelloasso/Controllers/HelloassoController.php:378
 msgid "An error occurred saving helloasso settings."
-msgstr ""
+msgstr "Se produjo un error al guardar las configuraciones de helloasso."
 
 #: ../lib/GaletteHelloasso/Controllers/HelloassoController.php:582
 msgid "HelloAsso payment done"
-msgstr ""
+msgstr "Pago realizado en HelloAsso"
 
 #: ../lib/GaletteHelloasso/Controllers/HelloassoController.php:610
 msgid ""
 "You are back here after clicking a return link from a HelloAsso page. You "
 "can proceed with a new payment if you wish."
 msgstr ""
+"Has vuelto aquí después de hacer clic en un enlace de retorno desde una "
+"página de HelloAsso. Puedes proceder a realizar un nuevo pago si lo deseas."
 
 #: ../lib/GaletteHelloasso/Controllers/HelloassoController.php:625
 msgid "Helloasso payment failure"
-msgstr ""
+msgstr "Fallo en el pago de HelloAsso"
 
 #: ../lib/GaletteHelloasso/HelloassoHistory.php:179
 msgid "None"
-msgstr ""
+msgstr "Ninguno"
 
 #: ../lib/GaletteHelloasso/PluginGaletteHelloasso.php:47
 msgid "Helloasso"
-msgstr ""
+msgstr "Galette"
 
 #: ../lib/GaletteHelloasso/PluginGaletteHelloasso.php:82
 #: ../lib/GaletteHelloasso/PluginGaletteHelloasso.php:110
@@ -108,7 +117,7 @@ msgstr "Formulario de pago"
 
 #: ../templates/default/helloasso_error.html.twig:13
 msgid "Your Helloasso payment has failed for technical reasons."
-msgstr ""
+msgstr "Tu pago de Helloasso ha fallado por motivos técnicos."
 
 #: ../templates/default/helloasso_error.html.twig:17
 #: ../templates/default/helloasso_history.html.twig:29
@@ -119,7 +128,7 @@ msgstr ""
 
 #: ../templates/default/helloasso_error.html.twig:20
 msgid "Error"
-msgstr ""
+msgstr "Error"
 
 #: ../templates/default/helloasso_form.html.twig:15
 #: ../templates/default/helloasso_success.html.twig:37
@@ -129,15 +138,15 @@ msgstr "Razón del pago"
 #: ../templates/default/helloasso_form.html.twig:17
 #: ../templates/default/helloasso_history.html.twig:119
 msgid "Select a payment reason"
-msgstr ""
+msgstr "Selecciona una razón de pago"
 
 #: ../templates/default/helloasso_form.html.twig:53
 msgid "Pay with HelloAsso"
-msgstr ""
+msgstr "Paga con HelloAsso"
 
 #: ../templates/default/helloasso_form.html.twig:58
 msgid "Secured payment"
-msgstr ""
+msgstr "PAGO SEGURO"
 
 #: ../templates/default/helloasso_form.html.twig:67
 msgid ""
@@ -146,77 +155,81 @@ msgid ""
 "the assistance they provide to organizations by leaving a voluntary "
 "contribution to HelloAsso at the time of your payment."
 msgstr ""
+"Hemos elegido HelloAsso para procesar tu pago. HelloAsso garantiza que 100% "
+"de tu pago será donado a nuestra organización. Puedes apoyar la ayuda que "
+"ofrecen a las organizaciones haciendo una aportación voluntaria al momento "
+"de tu pago."
 
 #: ../templates/default/helloasso_form.html.twig:73
 msgid "No payment reasons are available."
-msgstr ""
+msgstr "No se disponen razones de pago."
 
 #: ../templates/default/helloasso_history.html.twig:29
 #: ../templates/default/helloasso_history.html.twig:111
 #: ../templates/default/helloasso_history.html.twig:168
 msgid "Payer name"
-msgstr ""
+msgstr "Nombre del pagador"
 
 #: ../templates/default/helloasso_history.html.twig:29
 #: ../templates/default/helloasso_history.html.twig:117
 #: ../templates/default/helloasso_history.html.twig:180
 msgid "Reason"
-msgstr ""
+msgstr "Razón"
 
 #: ../templates/default/helloasso_history.html.twig:29
 #: ../templates/default/helloasso_history.html.twig:129
 #: ../templates/default/helloasso_history.html.twig:186
 msgid "Method"
-msgstr ""
+msgstr "Método"
 
 #: ../templates/default/helloasso_history.html.twig:29
 #: ../templates/default/helloasso_history.html.twig:189
 msgid "State"
-msgstr ""
+msgstr "Estado"
 
 #: ../templates/default/helloasso_history.html.twig:131
 msgid "Select a payment method"
-msgstr ""
+msgstr "Selecciona un método de pago"
 
 #: ../templates/default/helloasso_history.html.twig:194
 msgid "Payment properly processed"
-msgstr ""
+msgstr "El pago se ha procesado correctamente"
 
 #: ../templates/default/helloasso_history.html.twig:201
 msgid ""
 "An error occurred and the corresponding contribution has not been created"
-msgstr ""
+msgstr "Ha ocurrido un error y la correspondiente cotización no ha sido creada"
 
 #: ../templates/default/helloasso_history.html.twig:208
 msgid "Duplicate entry"
-msgstr ""
+msgstr "Entrada duplicada"
 
 #: ../templates/default/helloasso_history.html.twig:217
 #, php-format
 msgid "Download HelloAsso payment confirmation of payment nb. %1$s"
-msgstr ""
+msgstr "Descargar confirmación de pago de HelloAsso nb. %1$s"
 
 #: ../templates/default/helloasso_history.html.twig:223
 #, php-format
 msgid "View full request of payment nb. %1$s"
-msgstr ""
+msgstr "Ver solicitud completa de pago nb. %1$s"
 
 #: ../templates/default/helloasso_history.html.twig:229
 msgid "No results"
-msgstr ""
+msgstr "Sin resultados"
 
 #: ../templates/default/helloasso_history.html.twig:239
 #, php-format
 msgid "Full request of payment nb. %1$s"
-msgstr ""
+msgstr "Requisito completo de pago nº %1$s"
 
 #: ../templates/default/helloasso_preferences.html.twig:16
 msgid "Cannot load the settings"
-msgstr ""
+msgstr "No se pueden cargar las preferencias"
 
 #: ../templates/default/helloasso_preferences.html.twig:19
 msgid "An error occurred while loading the settings from the database."
-msgstr ""
+msgstr "Ocurrió un error al cargar las preferencias desde la base de datos."
 
 #: ../templates/default/helloasso_preferences.html.twig:20
 msgid "Please, check if the plugin's database has been properly initialized."
@@ -230,35 +243,37 @@ msgstr "Parámetros"
 
 #: ../templates/default/helloasso_preferences.html.twig:27
 msgid "Connection status"
-msgstr ""
+msgstr "Estado de la conexión"
 
 #: ../templates/default/helloasso_preferences.html.twig:32
 msgid "Callback URL to configure in HelloAsso"
-msgstr ""
+msgstr "URL de llamada de devolución de datos para configurar en HelloAsso"
 
 #: ../templates/default/helloasso_preferences.html.twig:39
 msgid "Enable test mode"
-msgstr ""
+msgstr "Activar el modo prueba"
 
 #: ../templates/default/helloasso_preferences.html.twig:45
 msgid "Your organizationSlug"
-msgstr ""
+msgstr "Tu organizaciónSlug"
 
 #: ../templates/default/helloasso_preferences.html.twig:52
 msgid "Your clientId"
-msgstr ""
+msgstr "Tu clientId"
 
 #: ../templates/default/helloasso_preferences.html.twig:57
 msgid "Your clientSecret"
-msgstr ""
+msgstr "Tu clientSecret"
 
 #: ../templates/default/helloasso_preferences.html.twig:70
 msgid "Accept SEPA transfers"
-msgstr ""
+msgstr "Aceptar transferencias SEPA"
 
 #: ../templates/default/helloasso_preferences.html.twig:81
 msgid "Amounts can be defined in the contributions types settings."
 msgstr ""
+"Las cantidades pueden definirse en la configuración de los tipos de "
+"cotización."
 
 #: ../templates/default/helloasso_preferences.html.twig:96
 msgid ""
@@ -266,26 +281,29 @@ msgid ""
 "reason on the form. You can disable this reason, or set a positive value in "
 "the contributions types settings."
 msgstr ""
+"Las cantidades cero, incluso si no están deshabilitadas, no se proponen como "
+"motivo de pago en el formulario. Puede deshabilitar este motivo o establecer "
+"un valor positivo en la configuración de los tipos de cotización."
 
 #: ../templates/default/helloasso_preferences.html.twig:114
 msgid "Connected to HelloAsso"
-msgstr ""
+msgstr "Conectado a HelloAsso"
 
 #: ../templates/default/helloasso_preferences.html.twig:116
 msgid "Not connected to HelloAsso"
-msgstr ""
+msgstr "No conectado a HelloAsso"
 
 #: ../templates/default/helloasso_preferences.html.twig:121
 msgid "Test mode enabled"
-msgstr ""
+msgstr "Modo de prueba activado"
 
 #: ../templates/default/helloasso_preferences.html.twig:130
 msgid "Name"
-msgstr ""
+msgstr "Nombre"
 
 #: ../templates/default/helloasso_preferences.html.twig:137
 msgid "Description"
-msgstr ""
+msgstr "Descripción"
 
 #: ../templates/default/helloasso_preferences.html.twig:144
 msgid "Type"
@@ -297,7 +315,7 @@ msgstr "Categoría"
 
 #: ../templates/default/helloasso_preferences.html.twig:157
 msgid "RNA Number"
-msgstr ""
+msgstr "Número RNA"
 
 #: ../templates/default/helloasso_preferences.html.twig:166
 msgid ""
@@ -306,28 +324,35 @@ msgid ""
 "all the money your audiences contribute, free of charge. The voluntary "
 "contributions they leave are their sole source of income."
 msgstr ""
+"HelloAsso ayuda a las organizaciones a recoger pagos en línea y ofrece sus "
+"servicios de forma gratuita. Cubre todos los gastos de transacción para que "
+"puedas recibir todo el dinero que tu público contribuya, de forma gratuita. "
+"Las contribuciones voluntarias que dejan son su única fuente de ingresos."
 
 #: ../templates/default/helloasso_success.html.twig:15
 msgid "Your payment has succeeded"
-msgstr ""
+msgstr "Tu pago ha sido exitoso"
 
 #: ../templates/default/helloasso_success.html.twig:17
 msgid "A receipt will be sent to you by email once it has been validated"
 msgstr ""
+"Se te enviará un recibo por correo electrónico una vez que se haya validado"
 
 #: ../templates/default/helloasso_success.html.twig:22
 msgid "Amount paid"
-msgstr ""
+msgstr "Importe pagado"
 
 #: ../templates/default/helloasso_success.html.twig:25
 msgid ""
 "This amount does not include the voluntary contribution you could have made "
 "to HelloAsso during payment"
 msgstr ""
+"Este importe no incluye la cotización voluntaria que podrías haber realizado "
+"en HelloAsso durante el pago"
 
 #: ../templates/default/helloasso_success.html.twig:29
 msgid "Payment date"
-msgstr ""
+msgstr "Fecha de pago"
 
 #: ../templates/default/helloasso_success.html.twig:33
 msgid "Payment method"
