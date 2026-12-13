@@ -1,34 +1,35 @@
 ---
-title: Galette HelloAsso
-description: Plugin to handle membership fees and donations payments with HelloAsso
+title: HelloAsso para Galette
+description: Complemento para gestionar el pago de cuotas de membresía y donaciones con HelloAsso
 ---
 
-> **Note** — HelloAsso primarily serves **French** associations and non-profit
-> organizations.
+> **Nota** — HelloAsso principalmente sirve a **asociaciones y entidades sin
+> ánimo de lucro francesas**.
 
-This plugin provides:
+Este complemento proporciona:
 
-* a payment form,
-* a payment history,
-* automatic creation of contributions in Galette once payments are validated.
+* una forma de pago,
+* un historial de pagos,
+* la creación automática de cotizaciones en Galette una vez validados los pagos.
 
-![Payment form visible by users *not logged* into their
-account](images/form-public.jpg)
+![Formulario de pago visible por los usuarios *no identificados* en su
+cuenta](images/form-public.jpg)
 
-> **Note** — This plugin requires your Galette instance to be publicly reachable
-> and served with a valid SSL certificate.
+> **Nota** — Este complemento requiere que tu instancia de Galette sea accesible
+> públicamente y se sirva con un certificado SSL válido.
 
-## Installation
+## Instalación
 
-First of all, download the plugin:
+En primer lugar, descarga el plugin:
 
-* [Get latest HelloAsso
-  plugin!](https://github.com/galette-plugins/plugin-helloasso/releases/latest)
-* [Get HelloAsso plugin nightly
-  build!](https://galette.eu/download/plugins/galette-plugin-helloasso-dev.tar.bz2)
+* [Obtener el último plugin
+  HelloAsso!](https://github.com/galette-plugins/plugin-helloasso/releases/latest)
+* [Obtener la versión nocturna del plugin
+  HelloAsso!](https://galette.eu/download/plugins/galette-plugin-helloasso-dev.tar.bz2)
 
-Extract the downloaded archive into Galette `plugins` directory. For example, on
-Linux (replacing *{url}* and *{version}* with the corresponding values):
+Extraer la carpeta descargada en el directorio `plugins` de Galette. Por
+ejemplo, en Linux (reemplazando *{url}* y *{version}* con los valores
+correspondientes):
 
 ```
 $ cd /var/www/html/galette/plugins
@@ -36,92 +37,96 @@ $ wget {url}
 $ tar xjvf galette-plugin-helloasso-{version}.tar.bz2
 ```
 
-## Database initialization
+## Inicialización de la base de datos
 
-In order to work, this plugin requires several tables in the database. See the
-[Galette plugins management
-interface](https://doc.galette.eu/en/master/plugins/index.html#plugins-managment).
+Para que funcione, este plugin requiere varias tablas en la base de datos.
+Consulta la [interfaz de gestión de plugins de
+Galette](https://doc.galette.eu/en/master/plugins/index.html#plugins-managment).
 
 And that's it; the *HelloAsso* plugin is installed. :)
 
-## Plugin usage
+## Uso del plugin
 
-Once the plugin is installed, a *Helloasso* group is added to the Galette menu
-when a user is logged-in, allowing administrators and staff members to define
-the settings of the plugin and view the payments history.
+Una vez instalado el plugin, se añade un grupo *Helloasso* al menú de Galette
+cuando un usuario está identificado, permitiendo a los administradores y
+miembros del personal definir las configuraciones del plugin y ver el historial
+de pagos.
 
-![Plugin's menu](images/menu.jpg)
+![Menú del plugin](images/menu.jpg)
 
-The payment form is available from Galette's public pages.
+El formulario de pago está disponible desde las páginas públicas de Galette.
 
-Only *logged-in* users can pay contributions *with membership extension* (or
-membership fees).
+Solo los usuarios *identificados* pueden hacer pagos *con extensión de
+membresía* (o cuotas de membresía).
 
-![Payment form visible by logged-in users](images/form.jpg)
+![Formulario de pago visible para usuarios identificados](images/form.jpg)
 
-Visitors (users *not logged* into their account) can only pay contributions
-*without membership extension* (or donations). In this case, no contribution is
-automatically created in Galette, the payment only appears in the plugin's
-payment history with the value "None" in the "Member" column.
+Los visitantes (usuarios *no identificados* en su cuenta) solo pueden realizar
+pagos de cotizaciones *sin extensión de membresía* (o donaciones). En este caso,
+no se crea automáticamente una cotización en Galette, el pago solo aparece en el
+historial de pagos del plugin con el valor "None" en la columna "Membre".
 
-![Payment history](images/history.jpg)
+![Historial de pagos](images/history.jpg)
 
-## Preferences
+## Preferencias
 
-![Preferences](images/settings.jpg)
+![Preferencias](images/settings.jpg)
 
-### Settings
+### Ajustes
 
-* **Callback URL to set in HelloAsso**: enter this URL in the *"Mon URL de
-  callback"* field, in the "Intégrations et API" section of your association's
-  HelloAsso account.
-* **Enable test mode**: to use the test mode, first create a test account on
-  [helloasso-sandbox.com](https://www.helloasso-sandbox.com). You can then check
-  how the plugin works without making real online payments.
+* **URL de devolución de llamada (callback) para configurar en HelloAsso**:
+  introduce esta URL en el campo *"Mon URL de callback"*, en la sección
+  "Intégrations et API" de la cuenta de HelloAsso de tu asociación.
+* **Habilitar modo de prueba**: para usar el modo de prueba, primero crea una
+  cuenta de prueba en
+  [helloasso-sandbox.com](https://www.helloasso-sandbox.com). Puedes entonces
+  comprobar cómo funciona el plugin sin realizar pagos reales en línea.
 
-  > **Warning** — In this mode, never use real credit card numbers, but only
-  > test cards (see the list of test cards from the [Stripe
-  > documentation](https://docs.stripe.com/testing#cards) or from the [Worldline
-  > documentation](https://docs.sips.worldline-solutions.com/fr/cartes-de-test.html)).
+  > **Advertencia** — En este modo, nunca utilices números de tarjeta de crédito
+  > reales, sino solo tarjetas de prueba (ver la lista de tarjetas de prueba de
+  > la [documentación de Stripe](https://docs.stripe.com/testing#cards) o de la
+  > [documentación de
+  > Worldline](https://docs.sips.worldline-solutions.com/fr/cartes-de-test.html)).
 
-* **Your organizationSlug**: you will find it in your browser's address bar
-  while logged in to your association's HelloAsso account. It is the first part
-  of your account URL path. For example, in the URL
-  `https://admin.helloasso.com/{organizationSlug}/accueil` it is
+* **Tu organizationSlug**: lo encontrarás en la barra de direcciones de tu
+  navegador mientras tengas la sesión iniciada en la cuenta de HelloAsso de tus
+  organización. Es la primera parte de la ruta de la URL de tu cuenta. Por
+  ejemplo, en la URL `https://admin.helloasso.com/{organizationSlug}/accueil` es
   *{organizationSlug}*.
-* **Your clientId**: you will find it in the *"Mon clientID"* field, in the
-  "Intégrations et API" section of your association's HelloAsso account.
-* **Your clientSecret**: you will find it in the *"Mon clientSecret"* field, in
-  the "Intégrations et API" section of your association's HelloAsso account.
+* **Tu clientId**: lo encontrarás en el campo *"Mon clientID"*, en la sección
+  "Intégrations et API" de la cuenta de HelloAsso de tu asociación.
+* **Tu clientSecret**: lo encontrarás en el campo *"Mon clientSecret"*, en la
+  sección "Intégrations et API" de la cuenta de HelloAsso de tu asociación.
 
-![The "Intégrations et API" section of the HelloAsso
-account](images/helloasso-account.jpg)
+![La sección "Intégrations et API" de la cuenta de
+HelloAsso](images/helloasso-account.jpg)
 
-* **Accept SEPA transfers** : by default, only payments with a credit card are
-  proposed on HelloAsso's payment form. Enable this option if you also want to
-  propose on the form SEPA transfers payments.
-* **Contribution types**: in this table, you can disable the [contribution types
-  configured in
+* **Aceptar transferencias SEPA** : por defecto, solo se proponen pagos con
+  tarjeta de crédito en el formulario de pago de HelloAsso. Habilita esta opción
+  si también quieres proponer en el formulario transferencias SEPA.
+* **Tipos de cotizaciones**: en esta tabla, puedes desactivar los [tipos de
+  cotización configurados en
   Galette](https://doc.galette.eu/en/master/usermanual/contributions.html#contributions-types)
-  that you do not want to be proposed as a payment reason on the payment form.
+  que no quieres que se propongan como motivo de pago en el formulario de pago.
 
-  *Contribution types with a zero amount, or whose amount is not configured,
-  will not be offered as payment reasons on the form, even if they are not
-  marked as inactive in the table.*
+  *Los tipos de cotización con importe cero, o cuyo importe no esté configurado,
+  no se ofrecerán como motivos de pago en el formulario, incluso si no están
+  marcados como inactivos en la tabla.*
 
-  > **Note** — A description, displayed below each payment reason proposed on
-  > the payment form, can be defined from the [configuration of the
-  > contributions
-  > types](https://doc.galette.eu/en/master/usermanual/contributions.html#contributions-types)
-  > of Galette.
+  > **Nota** — Se puede definir una descripción, que se mostrará debajo de cada
+  > motivo de pago propuesto en el formulario de pago, desde la [configuración
+  > de los tipos de
+  > cotización](https://doc.galette.eu/en/master/usermanual/contributions.html#contributions-types)
+  > de Galette.
 
-> **Note** — It is possible to decide who can access the payment form in
-> Galette's settings. Choose the desired option in the [public pages visibility
-> parameters](https://doc.galette.eu/en/master/usermanual/preferences.html#parameters).
+> **Nota** — Es posible decidir quién puede acceder al formulario de pago en los
+> parámetros de visibilidad de las páginas públicas de Galette. Elija la opción
+> deseada en los [parámetros de visibilidad de las páginas
+> públicas](https://doc.galette.eu/en/master/usermanual/preferences.html#parameters).
 
-### Connection status
+### Estado de la conexión
 
-This screen shows whether the plugin is correctly set up and connected to
-HelloAsso.
+Esta pantalla muestra si el complemento está configurado correctamente y
+conectado a HelloAsso.
 
-![HelloAsso connection status](images/status.jpg)
+![Estado de la conexión de HelloAsso](images/status.jpg)
