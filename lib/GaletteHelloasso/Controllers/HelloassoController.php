@@ -185,12 +185,7 @@ class HelloassoController extends AbstractPluginController
         string|int|null $value = null
     ): Response {
         $helloasso_history = new HelloassoHistory($this->zdb, $this->login, $this->preferences);
-        if ($this->session->helloasso !== null) {
-            $helloasso = $this->session->helloasso;
-            $this->session->helloasso = null;
-        } else {
-            $helloasso = $this->helloasso;
-        }
+        $helloasso = $this->helloasso;
 
         $filters = [];
         if (isset($this->session->filter_helloasso_history)) {
@@ -297,11 +292,10 @@ class HelloassoController extends AbstractPluginController
      */
     public function preferences(Request $request, Response $response): Response
     {
-        if ($this->session->helloasso !== null) {
-            $helloasso = $this->session->helloasso;
-            $this->session->helloasso = null;
-        } else {
-            $helloasso = $this->helloasso;
+        $helloasso = $this->helloasso;
+        $kept = $this->pullFormValues('helloasso_preferences');
+        if ($kept !== null) {
+            $this->setPreferences($helloasso, $kept);
         }
 
         $amounts = $helloasso->getAllAmounts();
@@ -335,6 +329,43 @@ class HelloassoController extends AbstractPluginController
         $post = $request->getParsedBody();
         $helloasso = $this->helloasso;
 
+        $this->setPreferences($helloasso, $post);
+
+        $stored = $helloasso->store();
+        if ($stored) {
+            $this->flash->addMessage(
+                'success_detected',
+                _T('Helloasso settings have been saved.', 'helloasso')
+            );
+        } else {
+            //secret is never displayed again
+            unset($post['helloasso_client_secret']);
+            $this->keepFormValues('helloasso_preferences', $post);
+            $this->flash->addMessage(
+                'error_detected',
+                _T('An error occurred saving helloasso settings.', 'helloasso')
+            );
+        }
+
+        if (isset($post['tab']) && $post['tab'] != 'helloasso') {
+            $tab = '?tab=' . $post['tab'];
+        } else {
+            $tab = '';
+        }
+
+        return $response
+            ->withStatus(301)
+            ->withHeader('Location', $this->routeparser->urlFor('helloasso_preferences') . $tab);
+    }
+
+    /**
+     * Set settings from posted values
+     *
+     * @param Helloasso            $helloasso HelloAsso settings
+     * @param array<string, mixed> $post      Posted values
+     */
+    private function setPreferences(Helloasso $helloasso, array $post): void
+    {
         if ($this->login->isAdmin()) {
             if (array_key_exists('helloasso_test_mode', $post)) {
                 $helloasso->setTestMode(enabled: true);
@@ -362,30 +393,6 @@ class HelloassoController extends AbstractPluginController
         } else {
             $helloasso->unsetInactives();
         }
-
-        $stored = $helloasso->store();
-        if ($stored) {
-            $this->flash->addMessage(
-                'success_detected',
-                _T('Helloasso settings have been saved.', 'helloasso')
-            );
-        } else {
-            $this->session->helloasso = $helloasso;
-            $this->flash->addMessage(
-                'error_detected',
-                _T('An error occurred saving helloasso settings.', 'helloasso')
-            );
-        }
-
-        if (isset($post['tab']) && $post['tab'] != 'helloasso') {
-            $tab = '?tab=' . $post['tab'];
-        } else {
-            $tab = '';
-        }
-
-        return $response
-            ->withStatus(301)
-            ->withHeader('Location', $this->routeparser->urlFor('helloasso_preferences') . $tab);
     }
 
     /**
