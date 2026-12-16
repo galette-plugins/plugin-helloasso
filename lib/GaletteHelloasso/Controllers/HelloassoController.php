@@ -374,16 +374,8 @@ class HelloassoController extends AbstractPluginController
     private function setPreferences(Helloasso $helloasso, array $post): void
     {
         if ($this->accessControl->can('helloasso:keys')) {
-            if (array_key_exists('helloasso_test_mode', $post)) {
-                $helloasso->setTestMode(enabled: true);
-            } else {
-                $helloasso->setTestMode(enabled: false);
-            }
-            if (array_key_exists('helloasso_sepa_option', $post)) {
-                $helloasso->setSepaOption(enabled: true);
-            } else {
-                $helloasso->setSepaOption(enabled: false);
-            }
+            $helloasso->setTestMode(enabled: array_key_exists('helloasso_test_mode', $post));
+            $helloasso->setSepaOption(enabled: array_key_exists('helloasso_sepa_option', $post));
             if (isset($post['helloasso_organization_slug'])) {
                 $helloasso->setOrganizationSlug($post['helloasso_organization_slug']);
             }
