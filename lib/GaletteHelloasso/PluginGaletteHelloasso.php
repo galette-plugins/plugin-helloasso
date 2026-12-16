@@ -13,6 +13,7 @@ namespace GaletteHelloasso;
 use DI\Attribute\Inject;
 use Galette\Core\Db;
 use Galette\Core\Login;
+use Galette\Core\Plugins\ContentSecurityPolicyProviderInterface;
 use Galette\Core\Plugins\DashboardProviderInterface;
 use Galette\Core\Plugins\MenuProviderInterface;
 use Galette\Core\Plugins\PublicPagesProviderInterface;
@@ -27,7 +28,11 @@ use Laminas\Db\Metadata\Source\Factory;
  * @author Guillaume AGNIERAY <dev@agnieray.net>
  */
 
-class PluginGaletteHelloasso extends GalettePlugin implements MenuProviderInterface, DashboardProviderInterface, PublicPagesProviderInterface
+class PluginGaletteHelloasso extends GalettePlugin implements
+    MenuProviderInterface,
+    DashboardProviderInterface,
+    PublicPagesProviderInterface,
+    ContentSecurityPolicyProviderInterface
 {
     #[Inject]
     private readonly Db $zdb; //@phpstan-ignore-line injected from DI
@@ -141,6 +146,24 @@ class PluginGaletteHelloasso extends GalettePlugin implements MenuProviderInterf
     public function getMyDashboards(): array
     {
         return [];
+    }
+
+    /**
+     * Get the external sources the plugin pages need
+     *
+     * The payment form posts to Galette, which redirects to the HelloAsso
+     * checkout page: browsers apply form-action to that redirection.
+     *
+     * @return array<string, list<string>>
+     */
+    public function getCspSources(): array
+    {
+        return [
+            'form-action' => [
+                'https://www.helloasso.com',
+                'https://www.helloasso-sandbox.com',
+            ],
+        ];
     }
 
     /**
