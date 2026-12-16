@@ -11,11 +11,15 @@ declare(strict_types=1);
 namespace GaletteHelloasso;
 
 use DI\Attribute\Inject;
+use Galette\Access\AccessControl;
+use Galette\Access\Permission;
+use Galette\Core\Authentication;
 use Galette\Core\Db;
 use Galette\Core\Login;
 use Galette\Core\Plugins\ContentSecurityPolicyProviderInterface;
 use Galette\Core\Plugins\DashboardProviderInterface;
 use Galette\Core\Plugins\MenuProviderInterface;
+use Galette\Core\Plugins\PermissionsProviderInterface;
 use Galette\Core\Plugins\PublicPagesProviderInterface;
 use Galette\Core\Preferences;
 use Galette\Core\GalettePlugin;
@@ -32,7 +36,8 @@ class PluginGaletteHelloasso extends GalettePlugin implements
     MenuProviderInterface,
     DashboardProviderInterface,
     PublicPagesProviderInterface,
-    ContentSecurityPolicyProviderInterface
+    ContentSecurityPolicyProviderInterface,
+    PermissionsProviderInterface
 {
     #[Inject]
     private readonly Db $zdb; //@phpstan-ignore-line injected from DI
@@ -43,6 +48,38 @@ class PluginGaletteHelloasso extends GalettePlugin implements
     #[Inject]
     private readonly Preferences $preferences; //@phpstan-ignore-line injected from DI
 
+    #[Inject]
+    private readonly AccessControl $accessControl; //@phpstan-ignore-line injected from DI
+
+    /**
+     * Get the permissions the plugin declares
+     *
+     * @return array<Permission>
+     */
+    public function getPermissions(): array
+    {
+        return [
+            new Permission(
+                name: 'helloasso:history',
+                label: _T('See HelloAsso payments history', 'helloasso'),
+                level: Authentication::ACCESS_STAFF,
+                group: false
+            ),
+            new Permission(
+                name: 'helloasso:configure',
+                label: _T('Choose HelloAsso payment reasons', 'helloasso'),
+                level: Authentication::ACCESS_STAFF,
+                group: false
+            ),
+            new Permission(
+                name: 'helloasso:keys',
+                label: _T('Change HelloAsso organization, credentials and options', 'helloasso'),
+                level: Authentication::ACCESS_ADMIN,
+                group: false
+            ),
+        ];
+    }
+
     /**
      * Get plugins menus
      *
@@ -50,30 +87,39 @@ class PluginGaletteHelloasso extends GalettePlugin implements
      */
     public function getMenus(): array
     {
-        $content = [
-            'title' => _T("Helloasso", "helloasso"),
-            'icon' => 'helloasso'
-        ];
-        $content['items'] = [];
+        $menus = [];
 
-        if ($this->login->isAdmin() || $this->login->isStaff()) {
-            $content['items'] = [
-                [
-                    'label' => _T("Helloasso History", "helloasso"),
-                    'route' => [
-                        'name' => 'helloasso_history'
-                    ]
-                ],
-                [
-                    'label' => _T("Settings"),
-                    'route' => [
-                        'name' => 'helloasso_preferences'
+        if ($this->accessControl->can('helloasso:history')) {
+            $menus['plugin_helloasso'] = [
+                'title' => _T("Helloasso", "helloasso"),
+                'icon' => 'helloasso',
+                'items' => [
+                    [
+                        'label' => _T("Helloasso History", "helloasso"),
+                        'route' => [
+                            'name' => 'helloasso_history'
+                        ]
                     ]
                 ]
             ];
         }
 
-        $menus['plugin_helloasso'] = $content;
+        //settings go to the configuration menu, among other plugins ones
+        if ($this->accessControl->can('helloasso:configure')) {
+            $menus['configuration'] = [
+                'title' => _T("Helloasso", "helloasso"),
+                'items' => [
+                    [
+                        'label' => _T("Helloasso", "helloasso"),
+                        'title' => _T("Helloasso Settings", "helloasso"),
+                        'route' => [
+                            'name' => 'helloasso_preferences'
+                        ]
+                    ]
+                ]
+            ];
+        }
+
         return $menus;
     }
 

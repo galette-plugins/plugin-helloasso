@@ -373,7 +373,7 @@ class HelloassoController extends AbstractPluginController
      */
     private function setPreferences(Helloasso $helloasso, array $post): void
     {
-        if ($this->login->isAdmin()) {
+        if ($this->accessControl->can('helloasso:keys')) {
             if (array_key_exists('helloasso_test_mode', $post)) {
                 $helloasso->setTestMode(enabled: true);
             } else {
