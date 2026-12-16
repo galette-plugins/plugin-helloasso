@@ -198,7 +198,7 @@ class HelloassoController extends AbstractPluginController
         if (isset($this->session->filter_helloasso_history)) {
             $filters = $this->session->filter_helloasso_history;
         } else {
-            $filters = new HelloassoHistoryList();
+            $filters = new HelloassoHistoryList($this->preferences);
         }
 
         if (isset($request->getQueryParams()['nbshow'])) {
@@ -252,7 +252,7 @@ class HelloassoController extends AbstractPluginController
     {
         $post = $request->getParsedBody();
 
-        $filters = $this->session->filter_helloasso_history ?? new HelloassoHistoryList();
+        $filters = $this->session->filter_helloasso_history ?? new HelloassoHistoryList($this->preferences);
 
         if (isset($post['clear_filter'])) {
             $filters->reinit();

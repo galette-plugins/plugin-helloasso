@@ -56,7 +56,12 @@ class HelloassoHistory extends History
     public function __construct(Db $zdb, Login $login, Preferences $preferences, ?HelloassoHistoryList $filters = null)
     {
         $this->with_lists = false;
-        parent::__construct(zdb: $zdb, login: $login, preferences: $preferences, filters: $filters);
+        parent::__construct(
+            zdb: $zdb,
+            login: $login,
+            preferences: $preferences,
+            filters: $filters ?? new HelloassoHistoryList($preferences)
+        );
     }
 
     /**
