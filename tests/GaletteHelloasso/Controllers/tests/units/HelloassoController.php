@@ -100,7 +100,12 @@ class HelloassoController extends GaletteRoutingTestCase
         $stack->push(Middleware::history($this->api_calls));
         $this->container->set(
             Helloasso::class,
-            new Helloasso($this->zdb, $this->preferences, $this->routeparser, new Client(['handler' => $stack]))
+            new Helloasso(
+                zdb: $this->zdb,
+                preferences: $this->preferences,
+                routeparser: $this->routeparser,
+                client: new Client(['handler' => $stack])
+            )
         );
     }
 
