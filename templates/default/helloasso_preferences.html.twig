@@ -180,7 +180,7 @@
 {% endblock %}
 
 {% block javascripts %}
-    <script type="text/javascript">
+    <script type="text/javascript" nonce="{{ csp_nonce() }}">
         $(function(){
             $('.pointing.menu .item').tab({
                 onVisible: function(tabPath) {
