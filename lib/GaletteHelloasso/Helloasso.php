@@ -17,6 +17,7 @@ use Galette\Core\Preferences;
 use Galette\Entity\ContributionsTypes;
 use GuzzleHttp\Client;
 use GuzzleHttp\ClientInterface;
+use Slim\Routing\RouteParser;
 
 /**
  * Preferences for helloasso
@@ -64,10 +65,15 @@ class Helloasso
      *
      * @param Db               $zdb         Database instance
      * @param Preferences      $preferences Preferences
+     * @param RouteParser      $routeparser Route parser
      * @param ?ClientInterface $client      HTTP client, a default one is built if null
      */
-    public function __construct(private readonly Db $zdb, private readonly Preferences $preferences, private ?ClientInterface $client = null)
-    {
+    public function __construct(
+        private readonly Db $zdb,
+        private readonly Preferences $preferences,
+        private readonly RouteParser $routeparser,
+        private ?ClientInterface $client = null
+    ) {
         $this->loaded = false;
         $this->prices = [];
         $this->inactives = [];
@@ -334,8 +340,6 @@ class Helloasso
      */
     public function checkout(array $metadata, float $amount, ?bool $contains_donation = false): array|bool
     {
-        global $routeparser;
-
         try {
             $tokens = $this->getTokens();
             //19.99 * 100 is 1998.9999999999998
@@ -344,9 +348,9 @@ class Helloasso
                 'totalAmount' => $amount,
                 'initialAmount' => $amount,
                 'itemName' => $metadata['item_name'],
-                'backUrl' => $this->preferences->getURL() . $routeparser->urlFor('helloasso_back'),
-                'errorUrl' => $this->preferences->getURL() . $routeparser->urlFor('helloasso_error'),
-                'returnUrl' => $this->preferences->getURL() . $routeparser->urlFor('helloasso_success'),
+                'backUrl' => $this->preferences->getURL() . $this->routeparser->urlFor('helloasso_back'),
+                'errorUrl' => $this->preferences->getURL() . $this->routeparser->urlFor('helloasso_error'),
+                'returnUrl' => $this->preferences->getURL() . $this->routeparser->urlFor('helloasso_success'),
                 'containsDonation' => $contains_donation,
                 'payer' => [
                     'firstName' => array_key_exists('checkout_firstname', $metadata) ? $metadata['checkout_firstname'] : null,

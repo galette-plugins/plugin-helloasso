@@ -37,7 +37,7 @@ class Helloasso extends GaletteTestCase
      */
     public function testEmpty(): void
     {
-        $helloasso = new \GaletteHelloasso\Helloasso($this->zdb, $this->preferences);
+        $helloasso = new \GaletteHelloasso\Helloasso($this->zdb, $this->preferences, $this->routeparser);
         $this->assertFalse($helloasso->getTestMode());
         $this->assertSame('', $helloasso->getOrganizationSlug());
         $this->assertSame('', $helloasso->getClientId());

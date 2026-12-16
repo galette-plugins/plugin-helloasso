@@ -79,7 +79,7 @@
 
 {% block javascripts %}
     {% if helloasso.isLoaded() and helloasso.getOrganizationSlug() != null and helloasso.getClientId() != null and helloasso.getClientSecret() != null and amounts|length > 0 %}
-        <script type="text/javascript">
+        <script type="text/javascript" nonce="{{ csp_nonce() }}">
             $(function() {
                 $('input[name="item_id"]').change(function(){
                     var _amount = parseFloat($('#' + this.id + '_name').data('amount'));

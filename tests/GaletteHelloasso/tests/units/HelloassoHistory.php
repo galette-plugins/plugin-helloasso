@@ -54,7 +54,7 @@ class HelloassoHistory extends GaletteTestCase
         $this->addSerializedEntry(serialize(new \ArrayObject(['item_id' => '5'])));
 
         $history = new \GaletteHelloasso\HelloassoHistory($this->zdb, $this->login, $this->preferences);
-        $history->setFilters(new HelloassoHistoryList());
+        $history->setFilters(new HelloassoHistoryList($this->preferences));
         $entries = $history->getHelloassoHistory();
 
         $this->assertCount(2, $entries);

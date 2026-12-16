@@ -27,7 +27,7 @@
                 <a href="{{ url_for('helloasso_preferences') }}?tab=status" class="item{{ tab == 'status' ? ' active' }}" data-tab="status">{{ _T("Connection status", "helloasso") }}</a>
             </div>
             <div class="ui{{ tab == 'helloasso' ? ' active' }} tab segment" data-tab="helloasso">
-                {%if login.isAdmin() %}
+                {% if can('helloasso:keys') %}
                     <div class="inline field">
                         <label>{{ _T("Callback URL to configure in HelloAsso", "helloasso") }} :</label>
                         <code>{{ webhook_url }}</code>
@@ -180,7 +180,7 @@
 {% endblock %}
 
 {% block javascripts %}
-    <script type="text/javascript">
+    <script type="text/javascript" nonce="{{ csp_nonce() }}">
         $(function(){
             $('.pointing.menu .item').tab({
                 onVisible: function(tabPath) {
