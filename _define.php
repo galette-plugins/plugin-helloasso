@@ -19,10 +19,11 @@ return new PluginDefinition(
     route: 'helloasso',            //Routing name and translation domain
     date: '2026-10-08',            //Release date
     acls: [                        //Permissions needed
-        'helloasso_preferences'        => 'staff',
-        'store_helloasso_preferences'  => 'staff',
-        'helloasso_history'            => 'staff',
-        'filter_helloasso_history'     => 'staff'
+        //exact names: Galette catches every route containing "preferences" or "history" in a regular expression
+        'helloasso_preferences'        => 'helloasso:configure',
+        'store_helloasso_preferences'  => 'helloasso:configure',
+        'helloasso_history'            => 'helloasso:history',
+        'filter_helloasso_history'     => 'helloasso:history'
     ],
     dbver: 1.10                    //DB version
 );
