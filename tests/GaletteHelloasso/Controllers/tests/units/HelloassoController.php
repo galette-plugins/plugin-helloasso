@@ -415,6 +415,71 @@ class HelloassoController extends GaletteRoutingTestCase
     }
 
     /**
+     * Staff members choose payment reasons, but credentials stay for administrators
+     */
+    public function testPreferencesKeysPermission(): void
+    {
+        $this->configure();
+        $this->fakeApi([
+            $this->getTokenResponse(),
+            ['name' => 'Galette tests organization', 'type' => 'Association1901', 'category' => 'Other']
+        ]);
+
+        $member_one = $this->getMemberOne();
+        $staff_member = $this->getStaffMember($member_one);
+        try {
+            $this->logMember($this->dataAdherentOne());
+            $this->assertTrue($this->login->isStaff());
+            $this->assertFalse($this->login->isAdmin());
+
+            $test_response = $this->app->handle($this->createRequest('helloasso_preferences'));
+            $this->assertSame(200, $test_response->getStatusCode());
+            $this->assertStringNotContainsString('client-for-tests', (string)$test_response->getBody());
+
+            $this->postPreferences([
+                'helloasso_organization_slug' => 'staff-organization',
+                'helloasso_client_id' => 'staff-client',
+                'helloasso_client_secret' => 'staff-secret',
+                'helloasso_test_mode' => '1'
+            ]);
+            $this->assertSame('galette-tests', $this->getHelloassoPref('helloasso_organization_slug'));
+            $this->assertSame('client-for-tests', $this->getHelloassoPref('helloasso_client_id'));
+            $this->assertSame('secret-for-tests', $this->getHelloassoPref('helloasso_client_secret'));
+            $this->expectNoLogEntry();
+        } finally {
+            $this->login->logout();
+            $this->resetStaffStatus($staff_member, $member_one);
+        }
+    }
+
+    /**
+     * Routes are read from the controller attributes
+     */
+    public function testRoutes(): void
+    {
+        foreach (
+            [
+                'helloasso_form' => '/plugins/helloasso/form',
+                'helloasso_formCheckout' => '/plugins/helloasso/form',
+                'helloasso_history' => '/plugins/helloasso/logs',
+                'filter_helloasso_history' => '/plugins/helloasso/history/filter',
+                'helloasso_preferences' => '/plugins/helloasso/preferences',
+                'store_helloasso_preferences' => '/plugins/helloasso/preferences',
+                'helloasso_webhook' => '/plugins/helloasso/webhook',
+                'helloasso_success' => '/plugins/helloasso/success',
+                'helloasso_back' => '/plugins/helloasso/back',
+                'helloasso_error' => '/plugins/helloasso/error',
+            ] as $name => $path
+        ) {
+            $this->assertStringEndsWith($path, $this->routeparser->urlFor($name), $name);
+        }
+        $this->assertStringEndsWith(
+            '/plugins/helloasso/logs/page/2',
+            $this->routeparser->urlFor('helloasso_history', ['option' => 'page', 'value' => '2'])
+        );
+    }
+
+    /**
      * Checkout amount is rounded to the cent, not truncated
      */
     public function testCheckoutRoundsAmount(): void
