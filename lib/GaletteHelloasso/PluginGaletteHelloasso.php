@@ -32,6 +32,12 @@ class PluginGaletteHelloasso extends GalettePlugin implements MenuProviderInterf
     #[Inject]
     private readonly Db $zdb; //@phpstan-ignore-line injected from DI
 
+    #[Inject]
+    private readonly Login $login; //@phpstan-ignore-line injected from DI
+
+    #[Inject]
+    private readonly Preferences $preferences; //@phpstan-ignore-line injected from DI
+
     /**
      * Get plugins menus
      *
@@ -39,17 +45,13 @@ class PluginGaletteHelloasso extends GalettePlugin implements MenuProviderInterf
      */
     public function getMenus(): array
     {
-        /**
-         * @var Login $login
-         */
-        global $login;
         $content = [
             'title' => _T("Helloasso", "helloasso"),
             'icon' => 'helloasso'
         ];
         $content['items'] = [];
 
-        if ($login->isAdmin() || $login->isStaff()) {
+        if ($this->login->isAdmin() || $this->login->isStaff()) {
             $content['items'] = [
                 [
                     'label' => _T("Helloasso History", "helloasso"),
@@ -117,13 +119,9 @@ class PluginGaletteHelloasso extends GalettePlugin implements MenuProviderInterf
      */
     public function getDashboards(): array
     {
-        /** @var Login $login */
-        global $login;
-        /** @var Preferences $preferences */
-        global $preferences;
         $contents = [];
 
-        if ($preferences->showPublicPage($login, 'pref_helloasso_publicpages_visibility_form')) {
+        if ($this->preferences->showPublicPage($this->login, 'pref_helloasso_publicpages_visibility_form')) {
             $contents[] = [
                 'label' => _T("Payment form", "helloasso"),
                 'route' => [

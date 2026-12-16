@@ -94,7 +94,6 @@ class HelloassoController extends AbstractPluginController
     {
         $helloasso_request = $request->getParsedBody();
         $helloasso = $this->helloasso;
-        $adherent = new Adherent($this->zdb);
 
         // Only reasons proposed to the current user can be paid
         $item_id = (int)($helloasso_request['item_id'] ?? 0);
@@ -139,7 +138,6 @@ class HelloassoController extends AbstractPluginController
             $metadata = [];
 
             if ($this->login->isLogged() && !$this->login->isSuperAdmin()) {
-                $adherent->load($this->login->id);
                 $metadata['member_id'] = $this->login->id;
             }
 
@@ -470,7 +468,7 @@ class HelloassoController extends AbstractPluginController
                 if ($this->preferences->pref_membership_ext != '') { //@phpstan-ignore-line
                     $contrib_args['ext'] = $this->preferences->pref_membership_ext;
                 }
-                $contrib = new Contribution($this->zdb, $this->login, $contrib_args);
+                $contrib = $this->factory->make(Contribution::class, ['args' => $contrib_args]);
 
                 // all goes well, we can proceed
                 if ($real_contrib) {
