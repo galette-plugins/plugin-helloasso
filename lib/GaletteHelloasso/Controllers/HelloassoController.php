@@ -13,6 +13,7 @@ namespace GaletteHelloasso\Controllers;
 use Analog\Analog;
 use DI\Attribute\Inject;
 use Galette\Controllers\AbstractPluginController;
+use Galette\Controllers\Attributes\Route;
 use Galette\Core\History;
 use Galette\Entity\Adherent;
 use Galette\Entity\Contribution;
@@ -48,6 +49,7 @@ class HelloassoController extends AbstractPluginController
     /**
      * Main form
      */
+    #[Route(name: 'helloasso_form', pattern: '/form', requiresAuth: false)]
     public function form(Response $response): Response
     {
         $helloasso = $this->helloasso;
@@ -90,6 +92,7 @@ class HelloassoController extends AbstractPluginController
     /**
      * Checkout form
      */
+    #[Route(name: 'helloasso_formCheckout', pattern: '/form', methods: 'POST', requiresAuth: false)]
     public function formCheckout(Request $request, Response $response): Response
     {
         $helloasso_request = $request->getParsedBody();
@@ -178,6 +181,7 @@ class HelloassoController extends AbstractPluginController
      * @param string|null     $option Either order, reset or page
      * @param string|int|null $value  Option value
      */
+    #[Route(name: 'helloasso_history', pattern: '/logs[/{option:order|reset|page}/{value}]')]
     public function logs(
         Request $request,
         Response $response,
@@ -241,6 +245,7 @@ class HelloassoController extends AbstractPluginController
     /**
      * Filter
      */
+    #[Route(name: 'filter_helloasso_history', pattern: '/history/filter', methods: 'POST')]
     public function filter(Request $request, Response $response): Response
     {
         $post = $request->getParsedBody();
@@ -290,6 +295,7 @@ class HelloassoController extends AbstractPluginController
     /**
      * Preferences
      */
+    #[Route(name: 'helloasso_preferences', pattern: '/preferences')]
     public function preferences(Request $request, Response $response): Response
     {
         $helloasso = $this->helloasso;
@@ -324,6 +330,7 @@ class HelloassoController extends AbstractPluginController
     /**
      * Store Preferences
      */
+    #[Route(name: 'store_helloasso_preferences', pattern: '/preferences', methods: 'POST')]
     public function storePreferences(Request $request, Response $response): Response
     {
         $post = $request->getParsedBody();
@@ -398,6 +405,7 @@ class HelloassoController extends AbstractPluginController
     /**
      * Webhook
      */
+    #[Route(name: 'helloasso_webhook', pattern: '/webhook', methods: 'POST', requiresAuth: false)]
     public function webhook(Request $request, Response $response): Response
     {
         $body = $request->getBody();
@@ -533,6 +541,7 @@ class HelloassoController extends AbstractPluginController
      * @param Request  $request  PSR Request
      * @param Response $response PSR Response
      */
+    #[Route(name: 'helloasso_success', pattern: '/success', requiresAuth: false)]
     public function returnUrl(Request $request, Response $response): Response
     {
         $query_params = $request->getQueryParams();
@@ -608,6 +617,7 @@ class HelloassoController extends AbstractPluginController
     /**
      * Back URL
      */
+    #[Route(name: 'helloasso_back', pattern: '/back', requiresAuth: false)]
     public function backUrl(Response $response): Response
     {
         $this->flash->addMessage(
@@ -622,6 +632,7 @@ class HelloassoController extends AbstractPluginController
     /**
      * Error URL
      */
+    #[Route(name: 'helloasso_error', pattern: '/error', requiresAuth: false)]
     public function errorUrl(Request $request, Response $response): Response
     {
         $helloasso_request = $request->getQueryParams();
