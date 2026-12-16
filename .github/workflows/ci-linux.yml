@@ -141,8 +141,8 @@ jobs:
     services:
       # Label used to access the service container
       db:
-        # Docker Hub image
-        image: ${{ matrix.db-image }}
+        # Docker official image, from the AWS mirror (no Docker Hub pull limit)
+        image: public.ecr.aws/docker/library/${{ matrix.db-image }}
         # Provide env variables for both mysql and pgsql
         env:
           POSTGRES_USER: galette_tests
