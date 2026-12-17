@@ -128,7 +128,12 @@ class HelloassoController extends AbstractPluginController
 
             // The attempt is counted, not its outcome: what is limited is how many
             // times the form can be submitted, whatever it answers
-            $throttle->recordEvent(self::THROTTLE_SCOPE, $address, 120, 3600);
+            $throttle->recordEvent(
+                scope: self::THROTTLE_SCOPE,
+                identifier: $address,
+                attempts: 120,
+                window: 3600
+            );
         }
 
         // Only reasons proposed to the current user can be paid
