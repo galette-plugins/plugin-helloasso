@@ -734,8 +734,13 @@ class Helloasso
      */
     public function getUserIPAddress(): string
     {
-        // History resolves the address the way the rest of Galette does, honouring
-        // GALETTE_X_FORWARDED_FOR_INDEX when the site sits behind a proxy
-        return AuthThrottle::normalizeAddress(History::findUserIPAddress());
+        // No client to count against, from the command line
+        if (!isset($_SERVER['REMOTE_ADDR'])) {
+            return '';
+        }
+
+        // History resolves the address the way the rest of Galette does: the
+        // preferences say how many proxies sit in front of the site, if any
+        return AuthThrottle::normalizeAddress(History::findUserIPAddress($this->preferences));
     }
 }

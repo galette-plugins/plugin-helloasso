@@ -15,7 +15,6 @@ use DI\Attribute\Inject;
 use Galette\Controllers\AbstractPluginController;
 use Galette\Core\AuthThrottle;
 use Galette\Core\History;
-use Galette\Core\Login;
 use Galette\Entity\Adherent;
 use Galette\Entity\Contribution;
 use Galette\Entity\ContributionsTypes;
@@ -52,7 +51,7 @@ class HelloassoController extends AbstractPluginController
     /**
      * Main form
      */
-    public function form(Response $response, AuthThrottle $throttle, Login $login): Response
+    public function form(Response $response, AuthThrottle $throttle): Response
     {
         $helloasso = $this->helloasso;
 
@@ -60,7 +59,7 @@ class HelloassoController extends AbstractPluginController
         $address = $helloasso->getUserIPAddress();
 
         // When a member is logged there is nothing left to hold against its address
-        if ($login->isLogged() && $address !== '') {
+        if ($this->login->isLogged() && $address !== '') {
             $throttle->clearEvent(self::THROTTLE_SCOPE, $address);
         }
 
@@ -100,7 +99,7 @@ class HelloassoController extends AbstractPluginController
     /**
      * Checkout form
      */
-    public function formCheckout(Request $request, Response $response, AuthThrottle $throttle, Login $login): Response
+    public function formCheckout(Request $request, Response $response, AuthThrottle $throttle): Response
     {
         $helloasso_request = $request->getParsedBody();
         $helloasso = $this->helloasso;
@@ -109,7 +108,7 @@ class HelloassoController extends AbstractPluginController
         $address = $helloasso->getUserIPAddress();
 
         // Throttle public form submissions
-        if (!$login->isLogged() && $address !== '') {
+        if (!$this->login->isLogged() && $address !== '') {
             // Asked before anything is done, so that a caller being refused costs
             // nothing but a lookup
             $delay = $throttle->getDelayForEvent(self::THROTTLE_SCOPE, $address);
