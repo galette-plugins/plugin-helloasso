@@ -11,7 +11,9 @@ declare(strict_types=1);
 namespace GaletteHelloasso;
 
 use Analog\Analog;
+use Galette\Core\AuthThrottle;
 use Galette\Core\Db;
+use Galette\Core\History;
 use Galette\Core\Login;
 use Galette\Core\Preferences;
 use Galette\Entity\ContributionsTypes;
@@ -725,5 +727,20 @@ class Helloasso
     public function unsetInactives(): void
     {
         $this->inactives = [];
+    }
+
+    /**
+     * Get the user IP address
+     */
+    public function getUserIPAddress(): string
+    {
+        // No client to count against, from the command line
+        if (!isset($_SERVER['REMOTE_ADDR'])) {
+            return '';
+        }
+
+        // History resolves the address the way the rest of Galette does: the
+        // preferences say how many proxies sit in front of the site, if any
+        return AuthThrottle::normalizeAddress(History::findUserIPAddress($this->preferences));
     }
 }
