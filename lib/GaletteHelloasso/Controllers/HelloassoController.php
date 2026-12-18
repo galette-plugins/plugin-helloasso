@@ -398,7 +398,7 @@ class HelloassoController extends AbstractPluginController
 
         $this->setPreferences($helloasso, $post);
 
-        $stored = $helloasso->store();
+        $stored = $helloasso->store($this->login);
         if ($stored) {
             $this->flash->addMessage(
                 'success_detected',
@@ -412,6 +412,10 @@ class HelloassoController extends AbstractPluginController
                 'error_detected',
                 _T('An error occurred saving helloasso settings.', 'helloasso')
             );
+            //tells why the secret was refused, a missing encryption key for instance
+            foreach ($this->preferences->getErrors() as $error) {
+                $this->flash->addMessage('error_detected', $error);
+            }
         }
 
         if (isset($post['tab']) && $post['tab'] != 'helloasso') {

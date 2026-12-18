@@ -25,5 +25,5 @@ return new PluginDefinition(
         'helloasso_history'            => 'helloasso:history',
         'filter_helloasso_history'     => 'helloasso:history'
     ],
-    dbver: 1.10                    //DB version
+    dbver: 1.20                    //DB version
 );
