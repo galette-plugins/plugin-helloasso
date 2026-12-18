@@ -14,6 +14,7 @@ use Analog\Analog;
 use Galette\Core\Db;
 use Galette\Core\Login;
 use Galette\Core\Preferences;
+use Galette\Core\SecretBox;
 use Galette\Entity\ContributionsTypes;
 use GuzzleHttp\Client;
 use GuzzleHttp\ClientInterface;
@@ -30,6 +31,8 @@ class Helloasso
 {
     public const string TABLE = 'preferences';
     public const string TABLE_TOKENS = 'tokens';
+    /** Core preference holding the client secret: Galette stores it encrypted */
+    public const string PREF_CLIENT_SECRET = 'pref_helloasso_client_secret';
 
     public const string API_ROUTE = 'https://api.helloasso.com/';
     public const string TEST_API_ROUTE = 'https://api.helloasso-sandbox.com/';
@@ -109,9 +112,6 @@ class Helloasso
                     case 'helloasso_client_id':
                         $this->client_id = $row->val_pref;
                         break;
-                    case 'helloasso_client_secret':
-                        $this->client_secret = $row->val_pref;
-                        break;
                     case 'helloasso_inactives':
                         $this->inactives = explode(',', $row->val_pref);
                         break;
@@ -125,12 +125,8 @@ class Helloasso
                 }
             }
 
-            $result = $this->zdb->selectAll(HELLOASSO_PREFIX . self::TABLE_TOKENS);
-
-            foreach ($result as $token) {
-                $this->tokens[$token['type']] = $token['value'];
-                $this->tokens[$token['type'] . '_expiry'] = $token['expiry'];
-            }
+            $this->client_secret = (string)$this->preferences->getPluginValue(self::PREF_CLIENT_SECRET);
+            $this->loadTokens();
 
             $this->loaded = true;
             $this->loadContributionsTypes();
@@ -143,6 +139,31 @@ class Helloasso
             //consider plugin is not loaded when missing the main settings
             $this->loaded = false;
         }
+    }
+
+    /**
+     * Load tokens, stored encrypted
+     */
+    private function loadTokens(): void
+    {
+        $result = $this->zdb->selectAll(HELLOASSO_PREFIX . self::TABLE_TOKENS);
+
+        foreach ($result as $token) {
+            $value = SecretBox::fromConfig()->open((string)$token['value'], self::encryptionContext($token['type']));
+            $this->tokens[$token['type']] = $value;
+            //one that cannot be decrypted is of no use: a new one has to be asked for
+            $this->tokens[$token['type'] . '_expiry'] = $value === '' ? null : $token['expiry'];
+        }
+    }
+
+    /**
+     * Encryption context of a token: its value cannot be moved to another one
+     *
+     * @param string $type Token type
+     */
+    private static function encryptionContext(string $type): string
+    {
+        return 'helloasso/' . $type;
     }
 
     /**
@@ -168,9 +189,15 @@ class Helloasso
 
     /**
      * Store values in the database
+     *
+     * @param Login $login Logged in user
      */
-    public function store(): bool
+    public function store(Login $login): bool
     {
+        if (!$this->storeSecret($login)) {
+            return false;
+        }
+
         try {
             //store Helloasso test mode
             $values = [
@@ -232,21 +259,6 @@ class Helloasso
 
             $this->zdb->execute($update);
 
-            //store Helloasso clientSecret
-            $values = [
-                'nom_pref' => 'helloasso_client_secret',
-                'val_pref' => $this->client_secret
-            ];
-            $update = $this->zdb->update(HELLOASSO_PREFIX . self::TABLE);
-            $update->set($values)
-                ->where(
-                    [
-                        'nom_pref' => 'helloasso_client_secret'
-                    ]
-                );
-
-            $this->zdb->execute($update);
-
             //store inactives
             $values = [
                 'nom_pref' => 'helloasso_inactives',
@@ -280,10 +292,40 @@ class Helloasso
     }
 
     /**
-     * Store tokens
+     * Store client secret in core preferences, that encrypt it, if it changed
+     *
+     * One that cannot be decrypted is loaded as empty: it is left as it is
+     * stored, unless a new one has been set.
+     *
+     * @param Login $login Logged in user
+     */
+    private function storeSecret(Login $login): bool
+    {
+        $secret = (string)$this->client_secret;
+        return $secret === (string)$this->preferences->getPluginValue(self::PREF_CLIENT_SECRET)
+            || $this->preferences->setValues([self::PREF_CLIENT_SECRET => $secret], $login);
+    }
+
+    /**
+     * Store tokens, encrypted
+     *
+     * Never in clear: without an encryption key, they are only used for the
+     * current request.
      */
     private function storeTokens(): bool
     {
+        $secret_box = SecretBox::fromConfig();
+        if (!$secret_box->isAvailable()) {
+            Analog::log(
+                sprintf(
+                    'Helloasso tokens cannot be stored: encryption key %1$s is not available.',
+                    $secret_box->getKeyFile()
+                ),
+                Analog::WARNING
+            );
+            return false;
+        }
+
         try {
             $this->zdb->connection->beginTransaction();
             $update = $this->zdb->update(HELLOASSO_PREFIX . self::TABLE_TOKENS);
@@ -297,7 +339,7 @@ class Helloasso
             $stmt = $this->zdb->sql->prepareStatementForSqlObject($update);
 
             foreach (self::$tokens_types as $type) {
-                $value = $this->tokens[$type];
+                $value = $secret_box->seal($this->tokens[$type], self::encryptionContext($type));
                 $expiry = $this->tokens[$type . '_expiry'];
                 $stmt->execute(
                     [
