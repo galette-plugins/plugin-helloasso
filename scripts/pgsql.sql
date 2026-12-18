@@ -53,7 +53,6 @@ INSERT INTO galette_helloasso_preferences (nom_pref, val_pref) VALUES ('helloass
 INSERT INTO galette_helloasso_preferences (nom_pref, val_pref) VALUES ('helloasso_sepa_option', '');
 INSERT INTO galette_helloasso_preferences (nom_pref, val_pref) VALUES ('helloasso_organization_slug', '');
 INSERT INTO galette_helloasso_preferences (nom_pref, val_pref) VALUES ('helloasso_client_id', '');
-INSERT INTO galette_helloasso_preferences (nom_pref, val_pref) VALUES ('helloasso_client_secret', '');
 INSERT INTO galette_helloasso_preferences (nom_pref, val_pref) VALUES ('helloasso_inactives', '4,6,7');
 
 --

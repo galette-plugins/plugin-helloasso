@@ -10,6 +10,7 @@ declare(strict_types=1);
 
 namespace GaletteHelloasso\Controllers\tests\units;
 
+use Galette\Core\SecretBox;
 use Galette\Entity\Contribution;
 use Galette\Entity\ContributionsTypes;
 use Galette\Tests\GaletteRoutingTestCase;
@@ -61,6 +62,17 @@ class HelloassoController extends GaletteRoutingTestCase
     }
 
     /**
+     * Set a secret, stored in core preferences
+     *
+     * @param string $name  Preference name
+     * @param string $value Secret
+     */
+    private function setSecret(string $name, string $value): void
+    {
+        $this->assertTrue($this->preferences->setValue($name, $value, $this->login));
+    }
+
+    /**
      * Set a plugin preference
      *
      * @param string $name  Preference name
@@ -80,7 +92,7 @@ class HelloassoController extends GaletteRoutingTestCase
     {
         $this->setHelloassoPref('helloasso_organization_slug', 'galette-tests');
         $this->setHelloassoPref('helloasso_client_id', 'client-for-tests');
-        $this->setHelloassoPref('helloasso_client_secret', 'secret-for-tests');
+        $this->setSecret(Helloasso::PREF_CLIENT_SECRET, 'secret-for-tests');
     }
 
     /**
@@ -328,10 +340,10 @@ class HelloassoController extends GaletteRoutingTestCase
 
         //empty secret keeps the stored one
         $this->postPreferences(['helloasso_client_secret' => ' ']);
-        $this->assertSame('secret-for-tests', $this->getHelloassoPref('helloasso_client_secret'));
+        $this->assertSame('secret-for-tests', $this->preferences->getPluginValue(Helloasso::PREF_CLIENT_SECRET));
 
         $this->postPreferences(['helloasso_client_secret' => 'new-secret']);
-        $this->assertSame('new-secret', $this->getHelloassoPref('helloasso_client_secret'));
+        $this->assertSame('new-secret', $this->preferences->getPluginValue(Helloasso::PREF_CLIENT_SECRET));
         $this->expectNoLogEntry();
     }
 
@@ -372,7 +384,7 @@ class HelloassoController extends GaletteRoutingTestCase
         //tokens are kept for next calls
         $select = $this->zdb->select(HELLOASSO_PREFIX . Helloasso::TABLE_TOKENS);
         $select->where(['type' => 'access_token']);
-        $this->assertSame('access-for-tests', $this->zdb->execute($select)->current()->value);
+        $this->assertTrue(SecretBox::isSealed($this->zdb->execute($select)->current()->value));
 
         $test_response = $this->getReturnPage(['checkoutIntentId' => '1234', 'code' => 'succeeded']);
         $this->assertSame(200, $test_response->getStatusCode());
@@ -449,7 +461,7 @@ class HelloassoController extends GaletteRoutingTestCase
             ]);
             $this->assertSame('galette-tests', $this->getHelloassoPref('helloasso_organization_slug'));
             $this->assertSame('client-for-tests', $this->getHelloassoPref('helloasso_client_id'));
-            $this->assertSame('secret-for-tests', $this->getHelloassoPref('helloasso_client_secret'));
+            $this->assertSame('secret-for-tests', $this->preferences->getPluginValue(Helloasso::PREF_CLIENT_SECRET));
             $this->expectNoLogEntry();
         } finally {
             $this->login->logout();
