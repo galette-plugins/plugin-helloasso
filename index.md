@@ -1,85 +1,55 @@
 ---
 title: Galette HelloAsso
-description: Plugin to handle membership fees and donations payments with HelloAsso
+description: Your members pay online, your association gets it all
 ---
 
-> **Note** — HelloAsso primarily serves **French** associations and non-profit organizations.
+Membership fees and donations are paid on HelloAsso, the payment service for
+French associations. Galette records the payment and extends the membership.
 
-This plugin provides:
+![The payment form of a cycling club: the member picks a fee or a donation, and the amount](images/home/form.png)
 
-* a payment form,
-* a payment history,
-* automatic creation of contributions in Galette once payments are validated.
+## Nothing taken off your payments
 
-![Payment form visible by users *not logged* into their account](images/form-public.jpg)
+* **The full amount** A fee of €30 is €30 for your association: HelloAsso covers the card fees.
+* **A tip, if they want to** HelloAsso lives on the voluntary contributions left by those who pay. They can be set to zero.
+* **On HelloAsso's own page** Card numbers are typed at HelloAsso: Galette never sees them. You can accept SEPA transfers too.
 
-> **Note** — This plugin requires your Galette instance to be publicly reachable and served with a valid SSL certificate.
+## Nothing to type in afterwards
 
-## Installation
+* **The contribution is created** With its amount, its type, and HelloAsso as the payment type.
+* **The membership is extended** As soon as HelloAsso confirms the payment, without waiting for the treasurer.
+* **The right amount** Each type of contribution comes with its amount. Members can give more, never less.
 
-First of all, download the plugin:
+![The contributions of the club: four fees and a donation, all paid with HelloAsso](images/home/contributions.png)
 
-* [Get latest HelloAsso plugin!](https://github.com/galette-plugins/plugin-helloasso/releases/latest)
-* [Get HelloAsso plugin nightly build!](https://galette.eu/download/plugins/galette-plugin-helloasso-dev.tar.bz2)
+## Donations are welcome too
 
-Extract the downloaded archive into Galette `plugins` directory. For example, on Linux (replacing *{url}* and *{version}* with the corresponding values):
+* **No account needed** Visitors give from the public pages. Membership fees are kept for members who are logged in.
+* **You choose who sees the form** Everyone, members only, or the team only.
+* **One list for everything** The history shows every payment, with the payer, the reason and the receipt. Donations from visitors are only there: you decide what to do with them.
 
-```
-$ cd /var/www/html/galette/plugins
-$ wget {url}
-$ tar xjvf galette-plugin-helloasso-{version}.tar.bz2
-```
+![The payment history of the club: five payments by members, and the donation of a visitor](images/home/history.png)
 
-## Database initialization
+## Who does what?
 
-In order to work, this plugin requires several tables in the database. See the [Galette plugins management interface](https://doc.galette.eu/en/master/plugins/index.html#plugins-managment).
+### Members
 
-And that's it; the *HelloAsso* plugin is installed. :)
+They pay their fee, or give, from their account.
 
-## Plugin usage
+### Visitors
 
-Once the plugin is installed, a *Helloasso* group is added to the Galette menu when a user is logged-in, allowing administrators and staff members to define the settings of the plugin and view the payments history.
+They can make a donation, if you let them.
 
-![Plugin's menu](images/menu.jpg)
+### Staff members
 
-The payment form is available from Galette's public pages.
+They follow the payments, and choose what can be paid online. Administrators
+connect the plugin to the HelloAsso account.
 
-Only *logged-in* users can pay contributions *with membership extension* (or membership fees).
+## Ready to get paid?
 
-![Payment form visible by logged-in users](images/form.jpg)
+You need the HelloAsso account of your association, and a Galette that can be
+reached from the Internet over HTTPS. The plugin is free and open source, and was
+created by Guillaume Agnieray. You can try it all in the sandbox of HelloAsso,
+without any real money.
 
-Visitors (users *not logged* into their account) can only pay contributions *without membership extension* (or donations). In this case, no contribution is automatically created in Galette, the payment only appears in the plugin's payment history with the value "None" in the "Member" column.
-
-![Payment history](images/history.jpg)
-
-## Preferences
-
-![Preferences](images/settings.jpg)
-
-### Settings
-
-* **Callback URL to set in HelloAsso**: enter this URL in the *"Mon URL de callback"* field, in the "Intégrations et API" section of your association's HelloAsso account.
-* **Enable test mode**: to use the test mode, first create a test account on [helloasso-sandbox.com](https://www.helloasso-sandbox.com). You can then check how the plugin works without making real online payments.
-
-  > **Warning** — In this mode, never use real credit card numbers, but only test cards (see the list of test cards from the [Stripe documentation](https://docs.stripe.com/testing#cards) or from the [Worldline documentation](https://docs.sips.worldline-solutions.com/fr/cartes-de-test.html)).
-
-* **Your organizationSlug**: you will find it in your browser's address bar while logged in to your association's HelloAsso account. It is the first part of your account URL path. For example, in the URL `https://admin.helloasso.com/{organizationSlug}/accueil` it is *{organizationSlug}*.
-* **Your clientId**: you will find it in the *"Mon clientID"* field, in the "Intégrations et API" section of your association's HelloAsso account.
-* **Your clientSecret**: you will find it in the *"Mon clientSecret"* field, in the "Intégrations et API" section of your association's HelloAsso account.
-
-![The "Intégrations et API" section of the HelloAsso account](images/helloasso-account.jpg)
-
-* **Accept SEPA transfers** : by default, only payments with a credit card are proposed on HelloAsso's payment form. Enable this option if you also want to propose on the form SEPA transfers payments.
-* **Contribution types**: in this table, you can disable the [contribution types configured in Galette](https://doc.galette.eu/en/master/usermanual/contributions.html#contributions-types) that you do not want to be proposed as a payment reason on the payment form.
-
-  *Contribution types with a zero amount, or whose amount is not configured, will not be offered as payment reasons on the form, even if they are not marked as inactive in the table.*
-
-  > **Note** — A description, displayed below each payment reason proposed on the payment form, can be defined from the [configuration of the contributions types](https://doc.galette.eu/en/master/usermanual/contributions.html#contributions-types) of Galette.
-
-> **Note** — It is possible to decide who can access the payment form in Galette's settings. Choose the desired option in the [public pages visibility parameters](https://doc.galette.eu/en/master/usermanual/preferences.html#parameters).
-
-### Connection status
-
-This screen shows whether the plugin is correctly set up and connected to HelloAsso.
-
-![HelloAsso connection status](images/status.jpg)
+**[Read the documentation](documentation.html)** [Ask a question](https://github.com/galette-plugins/plugin-helloasso/issues)
