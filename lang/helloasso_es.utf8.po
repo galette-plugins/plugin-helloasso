@@ -112,8 +112,8 @@ msgstr "Galette"
 #: ../lib/GaletteHelloasso/PluginGaletteHelloasso.php:82
 #: ../lib/GaletteHelloasso/PluginGaletteHelloasso.php:110
 #: ../lib/GaletteHelloasso/PluginGaletteHelloasso.php:128
-msgid "Payment form"
-msgstr "Formulario de pago"
+msgid "HelloAsso payment form"
+msgstr "Formulario de pago HelloAsso"
 
 #: ../templates/default/helloasso_error.html.twig:13
 msgid "Your Helloasso payment has failed for technical reasons."

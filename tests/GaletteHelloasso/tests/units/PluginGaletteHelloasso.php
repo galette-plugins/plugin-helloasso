@@ -77,7 +77,7 @@ class PluginGaletteHelloasso extends GaletteTestCase
         $plugin = $this->container->get(\GaletteHelloasso\PluginGaletteHelloasso::class);
 
         $this->assertSame(['form' => ['routes' => ['helloasso_form']]], $plugin->getPublicPages());
-        $this->assertSame('Payment form', $plugin->getPublicPageLabel('helloasso_form'));
+        $this->assertSame('HelloAsso payment form', $plugin->getPublicPageLabel('helloasso_form'));
         $this->assertTrue(\Galette\Core\PreferencesSchema::isPublicPage($name));
         $this->assertSame($name, \Galette\Core\PreferencesSchema::getPublicPageRight('helloasso_form'));
         $this->assertSame(

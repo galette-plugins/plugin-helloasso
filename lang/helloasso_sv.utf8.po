@@ -101,7 +101,7 @@ msgstr ""
 #: ../lib/GaletteHelloasso/PluginGaletteHelloasso.php:82
 #: ../lib/GaletteHelloasso/PluginGaletteHelloasso.php:110
 #: ../lib/GaletteHelloasso/PluginGaletteHelloasso.php:128
-msgid "Payment form"
+msgid "HelloAsso payment form"
 msgstr ""
 
 #: ../templates/default/helloasso_error.html.twig:13

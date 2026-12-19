@@ -79,7 +79,7 @@ class PluginGaletteHelloasso extends GalettePlugin implements MenuProviderInterf
     {
         return [
             [
-                'label' => _T("Payment form", "helloasso"),
+                'label' => _T("HelloAsso payment form", "helloasso"),
                 'route' => [
                     'name' => 'helloasso_form'
                 ],
@@ -107,7 +107,7 @@ class PluginGaletteHelloasso extends GalettePlugin implements MenuProviderInterf
      */
     public function getPublicPageLabel(string $id): string
     {
-        return _T("Payment form", "helloasso");
+        return _T("HelloAsso payment form", "helloasso");
     }
 
     /**
@@ -125,7 +125,7 @@ class PluginGaletteHelloasso extends GalettePlugin implements MenuProviderInterf
 
         if ($preferences->showPublicPage($login, 'pref_helloasso_publicpages_visibility_form')) {
             $contents[] = [
-                'label' => _T("Payment form", "helloasso"),
+                'label' => _T("HelloAsso payment form", "helloasso"),
                 'route' => [
                     'name' => 'helloasso_form'
                 ],
