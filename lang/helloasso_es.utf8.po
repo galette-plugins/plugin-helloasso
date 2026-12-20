@@ -30,8 +30,8 @@ msgid ""
 "report the issue to the staff."
 msgstr ""
 "<strong>El pago no pudo realizarse</strong>: Se produjo un error "
-"(registrado) al cargar las configuraciones de Galette desde la base de "
-"datos.<br/>Comuníquese con el personal sobre este problema."
+"(registrado) al cargar las configuraciones de Galette desde la base de datos."
+"<br/>Comuníquese con el personal sobre este problema."
 
 #: ../lib/GaletteHelloasso/Controllers/HelloassoController.php:70
 msgid "Our apologies for the annoyance."
