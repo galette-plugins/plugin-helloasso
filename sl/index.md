@@ -1,5 +1,5 @@
 ---
-title: Galette HalloAsso
+title: Galette HelloAsso
 description: Vtičnik za upravljanje plačil članarin in donacij prek storitve HelloAsso
 ---
 
