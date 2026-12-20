@@ -8,8 +8,9 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: translations@galette.eu\n"
 "POT-Creation-Date: 2026-10-08 12:13+0200\n"
-"PO-Revision-Date: 2026-12-13 10:58+0000\n"
-"Last-Translator: bracodev <brayan262@gmail.com>\n"
+"PO-Revision-Date: 2026-12-20 08:40+0000\n"
+"Last-Translator: Johan Cwiklinski <trasher@users.noreply.hosted.weblate.org>"
+"\n"
 "Language-Team: Spanish <https://hosted.weblate.org/projects/galette/plugins-"
 "helloasso/es/>\n"
 "Language: es\n"
@@ -21,7 +22,7 @@ msgstr ""
 
 #: ../lib/GaletteHelloasso/Controllers/HelloassoController.php:60
 msgid "HelloAsso payment"
-msgstr "PAGO con Galette"
+msgstr "Pago con HelloAsso"
 
 #: ../lib/GaletteHelloasso/Controllers/HelloassoController.php:69
 msgid ""
@@ -30,8 +31,8 @@ msgid ""
 "report the issue to the staff."
 msgstr ""
 "<strong>El pago no pudo realizarse</strong>: Se produjo un error "
-"(registrado) al cargar las configuraciones de Galette desde la base de datos."
-"<br/>Comuníquese con el personal sobre este problema."
+"(registrado) al cargar las configuraciones de HelloAsso desde la base de "
+"datos.<br/>Comuníquese con el personal sobre este problema."
 
 #: ../lib/GaletteHelloasso/Controllers/HelloassoController.php:70
 msgid "Our apologies for the annoyance."
@@ -71,7 +72,7 @@ msgstr "Ha ocurrido un error al redirigirte al formulario de pago."
 #: ../lib/GaletteHelloasso/Controllers/HelloassoController.php:231
 #: ../lib/GaletteHelloasso/PluginGaletteHelloasso.php:55
 msgid "Helloasso History"
-msgstr "Historial de Galette"
+msgstr "Historial de HelloAsso"
 
 #: ../lib/GaletteHelloasso/Controllers/HelloassoController.php:313
 msgid "Helloasso Settings"
@@ -107,7 +108,7 @@ msgstr "Ninguno"
 
 #: ../lib/GaletteHelloasso/PluginGaletteHelloasso.php:47
 msgid "Helloasso"
-msgstr "Galette"
+msgstr "HelloAsso"
 
 #: ../lib/GaletteHelloasso/PluginGaletteHelloasso.php:82
 #: ../lib/GaletteHelloasso/PluginGaletteHelloasso.php:110
