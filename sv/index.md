@@ -1,34 +1,34 @@
 ---
 title: Galette HelloAsso
-description: Plugin to handle membership fees and donations payments with HelloAsso
+description: Insticksmodul för betalning av medlemsavgifter och donationer med HelloAsso
 ---
 
-> **Note** — HelloAsso primarily serves **French** associations and non-profit
-> organizations.
+> **Obs** — HelloAsso vänder sig främst till **franska** föreningar och ideella
+> organisationer.
 
-This plugin provides:
+Insticksmodulen ger
 
-* a payment form,
-* a payment history,
-* automatic creation of contributions in Galette once payments are validated.
+* ett betalningsformulär,
+* en betalningshistorik,
+* automatisk registrering av bidrag i Galette när betalningar har bekräftats.
 
-![Payment form visible by users *not logged* into their
-account](images/form-public.jpg)
+![Betalningsformulär som visas för användare som *inte är
+inloggade*](images/form-public.jpg)
 
-> **Note** — This plugin requires your Galette instance to be publicly reachable
-> and served with a valid SSL certificate.
+> **Obs** — Din Galette-instans måste vara offentligt tillgänglig med ett
+> giltigt SSL-certifikat.
 
 ## Installation
 
-First of all, download the plugin:
+Hämta först insticksmodulen:
 
-* [Get latest HelloAsso
-  plugin!](https://github.com/galette-plugins/plugin-helloasso/releases/latest)
-* [Get HelloAsso plugin nightly
-  build!](https://galette.eu/download/plugins/galette-plugin-helloasso-dev.tar.bz2)
+* [Hämta senaste
+  HelloAsso-insticksmodulen!](https://github.com/galette-plugins/plugin-helloasso/releases/latest)
+* [Hämta nattbygget av
+  HelloAsso-insticksmodulen!](https://galette.eu/download/plugins/galette-plugin-helloasso-dev.tar.bz2)
 
-Extract the downloaded archive into Galette `plugins` directory. For example, on
-Linux (replacing *{url}* and *{version}* with the corresponding values):
+Packa upp det hämtade arkivet i Galettes katalog `plugins`. Under Linux kan du
+till exempel ersätta *{url}* och *{version}* med motsvarande värden:
 
 ```
 $ cd /var/www/html/galette/plugins
@@ -36,92 +36,90 @@ $ wget {url}
 $ tar xjvf galette-plugin-helloasso-{version}.tar.bz2
 ```
 
-## Database initialization
+## Initiera databasen
 
-In order to work, this plugin requires several tables in the database. See the
-[Galette plugins management
-interface](https://doc.galette.eu/en/master/plugins/index.html#plugins-managment).
+Insticksmodulen behöver flera tabeller i databasen för att fungera. Se [Galettes
+gränssnitt för
+insticksmoduler](https://doc.galette.eu/en/master/plugins/index.html#plugins-managment).
 
-And that's it; the *HelloAsso* plugin is installed. :)
+Klart, *HelloAsso*-insticksmodulen är installerad. :)
 
-## Plugin usage
+## Använda insticksmodulen
 
-Once the plugin is installed, a *Helloasso* group is added to the Galette menu
-when a user is logged-in, allowing administrators and staff members to define
-the settings of the plugin and view the payments history.
+När insticksmodulen installerats läggs gruppen *Helloasso* till i Galettes meny
+när en användare är inloggad. Administratörer och personal kan då ange
+inställningarna och visa betalningshistoriken.
 
-![Plugin's menu](images/menu.jpg)
+![Insticksmodulens meny](images/menu.jpg)
 
-The payment form is available from Galette's public pages.
+Betalningsformuläret finns bland Galettes offentliga sidor.
 
-Only *logged-in* users can pay contributions *with membership extension* (or
-membership fees).
+Bara *inloggade* användare kan betala bidrag *som förlänger medlemskapet*
+(medlemsavgifter).
 
-![Payment form visible by logged-in users](images/form.jpg)
+![Betalningsformulär som visas för inloggade användare](images/form.jpg)
 
-Visitors (users *not logged* into their account) can only pay contributions
-*without membership extension* (or donations). In this case, no contribution is
-automatically created in Galette, the payment only appears in the plugin's
-payment history with the value "None" in the "Member" column.
+Besökare som *inte är inloggade* kan bara betala bidrag *utan
+medlemsförlängning* (donationer). Då skapas inget bidrag automatiskt i Galette.
+Betalningen visas bara i insticksmodulens betalningshistorik med värdet ”Ingen”
+i kolumnen ”Medlem”.
 
-![Payment history](images/history.jpg)
+![Betalningshistorik](images/history.jpg)
 
-## Preferences
+## Inställningar
 
-![Preferences](images/settings.jpg)
+![Inställningar](images/settings.jpg)
 
-### Settings
+### Konfiguration
 
-* **Callback URL to set in HelloAsso**: enter this URL in the *"Mon URL de
-  callback"* field, in the "Intégrations et API" section of your association's
-  HelloAsso account.
-* **Enable test mode**: to use the test mode, first create a test account on
-  [helloasso-sandbox.com](https://www.helloasso-sandbox.com). You can then check
-  how the plugin works without making real online payments.
+* **Återanrops-URL som ska anges i HelloAsso**: ange denna URL i fältet *"Mon
+  URL de callback"* i avsnittet ”Intégrations et API” på föreningens
+  HelloAsso-konto.
+* **Aktivera testläge**: skapa först ett testkonto på
+  [helloasso-sandbox.com](https://www.helloasso-sandbox.com). Sedan kan du
+  kontrollera hur insticksmodulen fungerar utan att göra riktiga nätbetalningar.
 
-  > **Warning** — In this mode, never use real credit card numbers, but only
-  > test cards (see the list of test cards from the [Stripe
-  > documentation](https://docs.stripe.com/testing#cards) or from the [Worldline
-  > documentation](https://docs.sips.worldline-solutions.com/fr/cartes-de-test.html)).
+  > **Varning** — Använd aldrig riktiga kreditkortsnummer i detta läge, bara
+  > testkort. Se listan i [Stripes
+  > dokumentation](https://docs.stripe.com/testing#cards) eller [Worldlines
+  > dokumentation](https://docs.sips.worldline-solutions.com/fr/cartes-de-test.html).
 
-* **Your organizationSlug**: you will find it in your browser's address bar
-  while logged in to your association's HelloAsso account. It is the first part
-  of your account URL path. For example, in the URL
-  `https://admin.helloasso.com/{organizationSlug}/accueil` it is
-  *{organizationSlug}*.
-* **Your clientId**: you will find it in the *"Mon clientID"* field, in the
-  "Intégrations et API" section of your association's HelloAsso account.
-* **Your clientSecret**: you will find it in the *"Mon clientSecret"* field, in
-  the "Intégrations et API" section of your association's HelloAsso account.
+* **Din organizationSlug**: du hittar den i webbläsarens adressfält när du är
+  inloggad på föreningens HelloAsso-konto. Det är den första delen av kontots
+  URL-sökväg. I URL:en `https://admin.helloasso.com/{organizationSlug}/accueil`
+  är det till exempel *{organizationSlug}*.
+* **Ditt clientId**: du hittar det i fältet *"Mon clientID"* i avsnittet
+  ”Intégrations et API” på föreningens HelloAsso-konto.
+* **Ditt clientSecret**: du hittar det i fältet *"Mon clientSecret"* i avsnittet
+  ”Intégrations et API” på föreningens HelloAsso-konto.
 
-![The "Intégrations et API" section of the HelloAsso
-account](images/helloasso-account.jpg)
+![Avsnittet ”Intégrations et API” på
+HelloAsso-kontot](images/helloasso-account.jpg)
 
-* **Accept SEPA transfers** : by default, only payments with a credit card are
-  proposed on HelloAsso's payment form. Enable this option if you also want to
-  propose on the form SEPA transfers payments.
-* **Contribution types**: in this table, you can disable the [contribution types
-  configured in
+* **Godta SEPA-överföringar**: som standard erbjuds bara kreditkortsbetalningar
+  i HelloAssos formulär. Aktivera alternativet om du också vill erbjuda
+  SEPA-överföringar.
+* **Bidragstyper**: i tabellen kan du inaktivera de [bidragstyper som
+  konfigurerats i
   Galette](https://doc.galette.eu/en/master/usermanual/contributions.html#contributions-types)
-  that you do not want to be proposed as a payment reason on the payment form.
+  och som du inte vill erbjuda som betalningsorsak i formuläret.
 
-  *Contribution types with a zero amount, or whose amount is not configured,
-  will not be offered as payment reasons on the form, even if they are not
-  marked as inactive in the table.*
+  *Bidragstyper med beloppet noll eller utan angivet belopp erbjuds inte som
+  betalningsorsak i formuläret, även om de inte är markerade som inaktiva i
+  tabellen.*
 
-  > **Note** — A description, displayed below each payment reason proposed on
-  > the payment form, can be defined from the [configuration of the
-  > contributions
-  > types](https://doc.galette.eu/en/master/usermanual/contributions.html#contributions-types)
-  > of Galette.
+  > **Obs** — En beskrivning som visas under varje betalningsorsak kan anges i
+  > [Galettes konfiguration av
+  > bidragstyper](https://doc.galette.eu/en/master/usermanual/contributions.html#contributions-types).
 
-> **Note** — It is possible to decide who can access the payment form in
-> Galette's settings. Choose the desired option in the [public pages visibility
-> parameters](https://doc.galette.eu/en/master/usermanual/preferences.html#parameters).
+> **Obs** — Du kan bestämma vilka som får använda betalningsformuläret i
+> Galettes inställningar. Välj önskat alternativ i [inställningarna för
+> offentliga sidors
+> synlighet](https://doc.galette.eu/en/master/usermanual/preferences.html#parameters).
 
-### Connection status
+### Anslutningsstatus
 
-This screen shows whether the plugin is correctly set up and connected to
+Skärmen visar om insticksmodulen är korrekt konfigurerad och ansluten till
 HelloAsso.
 
-![HelloAsso connection status](images/status.jpg)
+![HelloAssos anslutningsstatus](images/status.jpg)
