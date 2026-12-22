@@ -20,8 +20,10 @@ use Galette\Core\Plugins\ContentSecurityPolicyProviderInterface;
 use Galette\Core\Plugins\DashboardProviderInterface;
 use Galette\Core\Plugins\MenuProviderInterface;
 use Galette\Core\Plugins\PermissionsProviderInterface;
+use Galette\Core\Plugins\PreferencesProviderInterface;
 use Galette\Core\Plugins\PublicPagesProviderInterface;
 use Galette\Core\Preferences;
+use Galette\Core\PreferencesSchema;
 use Galette\Core\GalettePlugin;
 use Laminas\Db\Metadata\Source\Factory;
 
@@ -37,7 +39,8 @@ class PluginGaletteHelloasso extends GalettePlugin implements
     DashboardProviderInterface,
     PublicPagesProviderInterface,
     ContentSecurityPolicyProviderInterface,
-    PermissionsProviderInterface
+    PermissionsProviderInterface,
+    PreferencesProviderInterface
 {
     #[Inject]
     private readonly Db $zdb; //@phpstan-ignore-line injected from DI
@@ -77,6 +80,24 @@ class PluginGaletteHelloasso extends GalettePlugin implements
                 level: Authentication::ACCESS_ADMIN,
                 group: false
             ),
+        ];
+    }
+
+    /**
+     * Get the preferences the plugin declares
+     *
+     * Only the secret: Galette stores sensitive preferences encrypted.
+     *
+     * @return array<string, array<string, mixed>>
+     */
+    public function getPreferences(): array
+    {
+        return [
+            Helloasso::PREF_CLIENT_SECRET => [
+                'type' => PreferencesSchema::TYPE_STRING,
+                'default' => '',
+                'sensitive' => true
+            ]
         ];
     }
 
@@ -233,6 +254,13 @@ class PluginGaletteHelloasso extends GalettePlugin implements
     {
         $metadata = Factory::createSourceFromAdapter($this->zdb->db);
         $columns = $metadata->getColumnNames(PREFIX_DB . HELLOASSO_PREFIX . HelloassoHistory::TABLE);
-        return in_array('payer_name', $columns, strict: true) ? null : 1.0;
+        if (!in_array('payer_name', $columns, strict: true)) {
+            return 1.0;
+        }
+
+        //1.1.0 kept client secret in clear among the settings of the plugin
+        $select = $this->zdb->select(HELLOASSO_PREFIX . Helloasso::TABLE);
+        $select->where(['nom_pref' => 'helloasso_client_secret']);
+        return $this->zdb->execute($select)->count() > 0 ? 1.1 : null;
     }
 }
