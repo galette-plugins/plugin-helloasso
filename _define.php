@@ -8,20 +8,22 @@
 
 declare(strict_types=1);
 
-/** @var \Galette\Core\Plugins $this */
-$this->register(
+use Galette\Core\Plugins\PluginDefinition;
+
+return new PluginDefinition(
     name: 'Galette Helloasso',     //Name
     desc: 'Helloasso integration', //Short description
     author: 'Guillaume AGNIERAY',  //Author
     version: '1.1.0',              //Version
-    compver: '1.3.0',              //Galette compatible version
+    compver: '2.0.0',              //Galette compatible version
     route: 'helloasso',            //Routing name and translation domain
     date: '2026-10-08',            //Release date
     acls: [                        //Permissions needed
-        'helloasso_preferences'        => 'staff',
-        'store_helloasso_preferences'  => 'staff',
-        'helloasso_history'            => 'staff',
-        'filter_helloasso_history'     => 'staff'
+        //exact names: Galette catches every route containing "preferences" or "history" in a regular expression
+        'helloasso_preferences'        => 'helloasso:configure',
+        'store_helloasso_preferences'  => 'helloasso:configure',
+        'helloasso_history'            => 'helloasso:history',
+        'filter_helloasso_history'     => 'helloasso:history'
     ],
     dbver: 1.10                    //DB version
 );

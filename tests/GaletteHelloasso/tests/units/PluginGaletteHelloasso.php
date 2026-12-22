@@ -34,15 +34,17 @@ class PluginGaletteHelloasso extends GaletteTestCase
     /**
      * Get menu items routes
      *
+     * @param string $menu Menu key
+     *
      * @return array<string>
      */
-    private function getMenuRoutes(): array
+    private function getMenuRoutes(string $menu): array
     {
         $plugin = $this->container->get(\GaletteHelloasso\PluginGaletteHelloasso::class);
         $menus = $plugin->getMenus();
         return array_map(
             fn($item) => $item['route']['name'],
-            $menus['plugin_helloasso']['items'] ?? []
+            $menus[$menu]['items'] ?? []
         );
     }
 
@@ -52,20 +54,48 @@ class PluginGaletteHelloasso extends GaletteTestCase
     public function testGetMenus(): void
     {
         $this->logSuperAdmin();
-        $this->assertSame(
-            [
-                'helloasso_history',
-                'helloasso_preferences',
-            ],
-            $this->getMenuRoutes()
-        );
+        $this->assertSame(['helloasso_history'], $this->getMenuRoutes('plugin_helloasso'));
+        //settings are in the configuration menu
+        $this->assertSame(['helloasso_preferences'], $this->getMenuRoutes('configuration'));
         $this->login->logout();
 
         $member = $this->getMemberOne();
         $mdata = $this->dataAdherentOne();
         $this->assertTrue($this->login->login($mdata['login_adh'], $mdata['mdp_adh']));
         $this->assertSame($mdata['login_adh'], $member->login);
-        $this->assertSame([], $this->getMenuRoutes());
+        $this->assertSame([], $this->getMenuRoutes('plugin_helloasso'));
+        $this->assertSame([], $this->getMenuRoutes('configuration'));
+    }
+
+    /**
+     * Permissions are declared in the plugin domain
+     */
+    public function testGetPermissions(): void
+    {
+        $permissions = $this->getPlugin()->getPermissions();
+        $this->assertSame(
+            ['helloasso:history', 'helloasso:configure', 'helloasso:keys'],
+            array_map(fn($permission) => $permission->name, $permissions)
+        );
+        $this->assertSame(
+            [
+                \Galette\Core\Authentication::ACCESS_STAFF,
+                \Galette\Core\Authentication::ACCESS_STAFF,
+                \Galette\Core\Authentication::ACCESS_ADMIN
+            ],
+            array_map(fn($permission) => $permission->level, $permissions)
+        );
+    }
+
+    /**
+     * HelloAsso checkout is allowed as a form target
+     */
+    public function testGetCspSources(): void
+    {
+        $this->assertSame(
+            ['form-action' => ['https://www.helloasso.com', 'https://www.helloasso-sandbox.com']],
+            $this->getPlugin()->getCspSources()
+        );
     }
 
     /**
@@ -94,11 +124,11 @@ class PluginGaletteHelloasso extends GaletteTestCase
         $this->setRawPreference($name, \Galette\Enums\PublicPageVisibility::Everyone->value);
         $this->assertSame(['helloasso_form'], array_map(
             fn($item) => $item['route']['name'],
-            $plugin->getPublicMenuItems()
+            $plugin->getPublicMenuItems($this->preferences, $this->login)
         ));
 
         $this->setRawPreference($name, \Galette\Enums\PublicPageVisibility::Inherit->value);
-        $this->assertSame([], $plugin->getPublicMenuItems());
+        $this->assertSame([], $plugin->getPublicMenuItems($this->preferences, $this->login));
     }
 
     /**
@@ -108,5 +138,13 @@ class PluginGaletteHelloasso extends GaletteTestCase
     {
         $plugin = $this->container->get(\GaletteHelloasso\PluginGaletteHelloasso::class);
         $this->assertNull($plugin->getLegacyDbVersion());
+    }
+
+    /**
+     * Get the plugin instance
+     */
+    private function getPlugin(): \GaletteHelloasso\PluginGaletteHelloasso
+    {
+        return $this->container->get(\GaletteHelloasso\PluginGaletteHelloasso::class);
     }
 }
