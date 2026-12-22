@@ -8,8 +8,9 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: translations@galette.eu\n"
 "POT-Creation-Date: 2026-10-08 12:13+0200\n"
-"PO-Revision-Date: 2026-10-08 10:13+0000\n"
-"Last-Translator: Guillaume AGNIERAY <dev@agnieray.net>\n"
+"PO-Revision-Date: 2026-12-22 21:38+0000\n"
+"Last-Translator: Johan Cwiklinski <trasher@users.noreply.hosted.weblate.org>"
+"\n"
 "Language-Team: French <https://hosted.weblate.org/projects/galette/plugins-"
 "helloasso/fr/>\n"
 "Language: fr_FR\n"
@@ -17,7 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 2026.10.1.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: ../lib/GaletteHelloasso/Controllers/HelloassoController.php:60
 msgid "HelloAsso payment"
@@ -214,7 +215,8 @@ msgstr "Doublon"
 #: ../templates/default/helloasso_history.html.twig:217
 #, php-format
 msgid "Download HelloAsso payment confirmation of payment nb. %1$s"
-msgstr "Télécharger l'attestion de paiement HelloAsso pour le paiment n° %1$s"
+msgstr ""
+"Télécharger l'attestation de paiement HelloAsso pour le paiement n° %1$s"
 
 #: ../templates/default/helloasso_history.html.twig:223
 #, php-format
@@ -357,7 +359,7 @@ msgid ""
 "This amount does not include the voluntary contribution you could have made "
 "to HelloAsso during payment"
 msgstr ""
-"Ce montant n'inclue pas la contribution volontaire que vous auriez pu verser "
+"Ce montant n'inclut pas la contribution volontaire que vous auriez pu verser "
 "à HelloAsso lors du paiement"
 
 #: ../templates/default/helloasso_success.html.twig:29
