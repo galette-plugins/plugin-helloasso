@@ -51,17 +51,11 @@ class HelloassoController extends AbstractPluginController
     /**
      * Main form
      */
-    public function form(Response $response, AuthThrottle $throttle): Response
+    public function form(Response $response): Response
     {
         $helloasso = $this->helloasso;
 
         $current_url = $this->preferences->getURL();
-        $address = $helloasso->getUserIPAddress();
-
-        // When a member is logged there is nothing left to hold against its address
-        if ($this->login->isLogged() && $address !== '') {
-            $throttle->clearEvent(self::THROTTLE_SCOPE, $address);
-        }
 
         $params = [
             'helloasso'     => $helloasso,
