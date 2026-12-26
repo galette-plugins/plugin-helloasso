@@ -76,13 +76,21 @@ class PluginGaletteHelloasso extends GaletteTestCase
         $name = 'pref_helloasso_publicpages_visibility_form';
         $plugin = $this->container->get(\GaletteHelloasso\PluginGaletteHelloasso::class);
 
-        $this->assertSame(['form' => ['routes' => ['helloasso_form', 'helloasso_formCheckout']]], $plugin->getPublicPages());
+        $this->assertSame(
+            [
+                'form' => [
+                    'routes' => ['helloasso_form', 'helloasso_formCheckout'],
+                    'default' => \Galette\Enums\PublicPageVisibility::Everyone->value
+                ]
+            ],
+            $plugin->getPublicPages()
+        );
         $this->assertSame('HelloAsso payment form', $plugin->getPublicPageLabel('helloasso_form'));
         $this->assertTrue(\Galette\Core\PreferencesSchema::isPublicPage($name));
         $this->assertSame($name, \Galette\Core\PreferencesSchema::getPublicPageRight('helloasso_form'));
         $this->assertSame($name, \Galette\Core\PreferencesSchema::getPublicPageRight('helloasso_formCheckout'));
         $this->assertSame(
-            \Galette\Enums\PublicPageVisibility::Inherit->value,
+            \Galette\Enums\PublicPageVisibility::Everyone->value,
             \Galette\Core\PreferencesSchema::get($name)['default']
         );
 

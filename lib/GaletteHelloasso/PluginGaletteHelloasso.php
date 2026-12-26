@@ -18,6 +18,7 @@ use Galette\Core\Plugins\MenuProviderInterface;
 use Galette\Core\Plugins\PublicPagesProviderInterface;
 use Galette\Core\Preferences;
 use Galette\Core\GalettePlugin;
+use Galette\Enums\PublicPageVisibility;
 use Laminas\Db\Metadata\Source\Factory;
 
 /**
@@ -96,7 +97,11 @@ class PluginGaletteHelloasso extends GalettePlugin implements MenuProviderInterf
     public function getPublicPages(): array
     {
         return [
-            'form' => ['routes' => ['helloasso_form', 'helloasso_formCheckout']],
+            'form' => [
+                'routes' => ['helloasso_form', 'helloasso_formCheckout'],
+                //late members and donors must be able to pay
+                'default' => PublicPageVisibility::Everyone->value
+            ],
         ];
     }
 
