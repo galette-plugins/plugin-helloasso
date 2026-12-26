@@ -12,6 +12,7 @@ namespace GaletteHelloasso\Controllers\tests\units;
 
 use Galette\Entity\Contribution;
 use Galette\Entity\ContributionsTypes;
+use Galette\Enums\PublicPageVisibility;
 use Galette\Tests\GaletteRoutingTestCase;
 use GaletteHelloasso\Helloasso;
 use GaletteHelloasso\HelloassoHistory;
@@ -45,6 +46,9 @@ class HelloassoController extends GaletteRoutingTestCase
     public function setUp(): void
     {
         parent::setUp();
+        //payment form is open to everyone, unless a test decides otherwise
+        $this->setRawPreference('pref_bool_publicpages', value: true);
+        $this->setRawPreference('pref_helloasso_publicpages_visibility_form', PublicPageVisibility::Everyone->value);
         //never reach HelloAsso: any call fails at once
         putenv('HTTPS_PROXY=http://127.0.0.1:1');
     }
@@ -232,6 +236,46 @@ class HelloassoController extends GaletteRoutingTestCase
         $this->expectLogEntry(\Analog\Analog::ERROR, 'Error while connecting to Helloasso');
         $this->expectLogEntry(\Analog\Analog::ERROR, 'Cannot create Helloasso checkout');
         $this->expectNoLogEntry();
+    }
+
+    /**
+     * Payment form follows its visibility, displayed as well as submitted
+     */
+    public function testFormVisibility(): void
+    {
+        $name = 'pref_helloasso_publicpages_visibility_form';
+        $this->setTypeAmount(5, 10);
+        $this->configure();
+        $this->setRawPreference(
+            'pref_publicpages_visibility_generic',
+            PublicPageVisibility::Everyone->value
+        );
+
+        foreach ([PublicPageVisibility::Hidden, PublicPageVisibility::StaffOnly] as $visibility) {
+            $this->setRawPreference($name, $visibility->value);
+            $responses = [
+                $this->app->handle($this->createRequest('helloasso_form')),
+                $this->postCheckout(['item_id' => '5', 'amount' => '10'])
+            ];
+            foreach ($responses as $test_response) {
+                $this->assertSame(302, $test_response->getStatusCode());
+                $this->assertSame([$this->routeparser->urlFor('slash')], $test_response->getHeader('Location'));
+            }
+            $this->expectFlashData(['error_detected' => [_T("Unauthorized"), _T("Unauthorized")]]);
+        }
+        $this->expectNoLogEntry();
+
+        //its own visibility prevails over the default one
+        $this->setRawPreference(
+            'pref_publicpages_visibility_generic',
+            PublicPageVisibility::Hidden->value
+        );
+        $this->setRawPreference($name, PublicPageVisibility::Everyone->value);
+        $this->assertSame(200, $this->app->handle($this->createRequest('helloasso_form'))->getStatusCode());
+        $this->expectCheckoutRefused(
+            $this->postCheckout(['item_id' => '9999', 'amount' => '10']),
+            _T("You have to select an option.", "helloasso")
+        );
     }
 
     /**

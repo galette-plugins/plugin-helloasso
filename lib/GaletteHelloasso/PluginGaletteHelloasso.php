@@ -96,7 +96,7 @@ class PluginGaletteHelloasso extends GalettePlugin implements MenuProviderInterf
     public function getPublicPages(): array
     {
         return [
-            'form' => ['routes' => ['helloasso_form']],
+            'form' => ['routes' => ['helloasso_form', 'helloasso_formCheckout']],
         ];
     }
 
