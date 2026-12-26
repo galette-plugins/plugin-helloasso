@@ -9,6 +9,7 @@
 declare(strict_types=1);
 
 use Galette\Middleware\Authenticate;
+use Galette\Middleware\PublicPages;
 use GaletteHelloasso\Controllers\HelloassoController;
 
 //Constants and classes from plugin
@@ -27,12 +28,12 @@ $app->post(
 $app->get(
     '/form',
     [HelloassoController::class, 'form']
-)->setName('helloasso_form');
+)->setName('helloasso_form')->add(PublicPages::class);
 
 $app->post(
     '/form',
     [HelloassoController::class, 'formCheckout']
-)->setName('helloasso_formCheckout');
+)->setName('helloasso_formCheckout')->add(PublicPages::class);
 
 $app->get(
     '/logs[/{option:order|reset|page}/{value}]',
