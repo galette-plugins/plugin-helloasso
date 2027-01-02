@@ -109,10 +109,10 @@ class HelloassoController extends AbstractPluginController
             if ($delay > 0) {
                 $this->flash->addMessage(
                     'error_detected',
-                    str_replace(
-                        '%seconds',
-                        (string)$delay,
-                        _T("Too many requests. Please try again in %seconds seconds.", "helloasso")
+                    sprintf(
+                        //TRANS: %1$d is the number of seconds to wait
+                        _T('Too many requests. Please try again in %1$d seconds.', 'helloasso'),
+                        $delay
                     )
                 );
                 return $response
