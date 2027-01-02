@@ -13,12 +13,14 @@ namespace GaletteHelloasso\Controllers;
 use Analog\Analog;
 use DI\Attribute\Inject;
 use Galette\Controllers\AbstractPluginController;
+use Galette\Controllers\Attributes\Route;
 use Galette\Core\AuthThrottle;
 use Galette\Core\History;
 use Galette\Entity\Adherent;
 use Galette\Entity\Contribution;
 use Galette\Entity\ContributionsTypes;
 use Galette\Entity\PaymentType;
+use Galette\Middleware\PublicPages;
 use GaletteHelloasso\Helloasso;
 use GaletteHelloasso\HelloassoHistory;
 use GaletteHelloasso\Filters\HelloassoHistoryList;
@@ -51,6 +53,12 @@ class HelloassoController extends AbstractPluginController
     /**
      * Main form
      */
+    #[Route(
+        name: 'helloasso_form',
+        pattern: '/form',
+        requiresAuth: false,
+        middleware: [PublicPages::class]
+    )]
     public function form(Response $response): Response
     {
         $helloasso = $this->helloasso;
@@ -91,43 +99,63 @@ class HelloassoController extends AbstractPluginController
     }
 
     /**
+     * Throttle public form submissions
+     *
+     * @return int Seconds to wait before submitting again, 0 if the submission is accepted
+     */
+    private function throttleCheckout(AuthThrottle $throttle): int
+    {
+        $address = $this->helloasso->getUserIPAddress();
+        if ($this->login->isLogged() || $address === '') {
+            return 0;
+        }
+
+        // Asked before anything is done, so that a caller being refused costs
+        // nothing but a lookup
+        $delay = $throttle->getDelayForEvent(self::THROTTLE_SCOPE, $address);
+        if ($delay > 0) {
+            return $delay;
+        }
+
+        // The attempt is counted, not its outcome: what is limited is how many
+        // times the form can be submitted, whatever it answers
+        $throttle->recordEvent(
+            scope: self::THROTTLE_SCOPE,
+            identifier: $address,
+            attempts: 120,
+            window: 3600
+        );
+        return 0;
+    }
+
+    /**
      * Checkout form
      */
+    #[Route(
+        name: 'helloasso_formCheckout',
+        pattern: '/form',
+        methods: 'POST',
+        requiresAuth: false,
+        middleware: [PublicPages::class]
+    )]
     public function formCheckout(Request $request, Response $response, AuthThrottle $throttle): Response
     {
         $helloasso_request = $request->getParsedBody();
         $helloasso = $this->helloasso;
-        $adherent = new Adherent($this->zdb);
 
-        $address = $helloasso->getUserIPAddress();
-
-        // Throttle public form submissions
-        if (!$this->login->isLogged() && $address !== '') {
-            // Asked before anything is done, so that a caller being refused costs
-            // nothing but a lookup
-            $delay = $throttle->getDelayForEvent(self::THROTTLE_SCOPE, $address);
-            if ($delay > 0) {
-                $this->flash->addMessage(
-                    'error_detected',
-                    sprintf(
-                        //TRANS: %1$d is the number of seconds to wait
-                        _T('Too many requests. Please try again in %1$d seconds.', 'helloasso'),
-                        $delay
-                    )
-                );
-                return $response
-                    ->withStatus(301)
-                    ->withHeader('Location', $this->routeparser->urlFor('helloasso_form'));
-            }
-
-            // The attempt is counted, not its outcome: what is limited is how many
-            // times the form can be submitted, whatever it answers
-            $throttle->recordEvent(
-                scope: self::THROTTLE_SCOPE,
-                identifier: $address,
-                attempts: 120,
-                window: 3600
+        $delay = $this->throttleCheckout($throttle);
+        if ($delay > 0) {
+            $this->flash->addMessage(
+                'error_detected',
+                sprintf(
+                    //TRANS: %1$d is the number of seconds to wait
+                    _T('Too many requests. Please try again in %1$d seconds.', 'helloasso'),
+                    $delay
+                )
             );
+            return $response
+                ->withStatus(301)
+                ->withHeader('Location', $this->routeparser->urlFor('helloasso_form'));
         }
 
         // Only reasons proposed to the current user can be paid
@@ -173,7 +201,6 @@ class HelloassoController extends AbstractPluginController
             $metadata = [];
 
             if ($this->login->isLogged() && !$this->login->isSuperAdmin()) {
-                $adherent->load($this->login->id);
                 $metadata['member_id'] = $this->login->id;
             }
 
@@ -214,6 +241,7 @@ class HelloassoController extends AbstractPluginController
      * @param string|null     $option Either order, reset or page
      * @param string|int|null $value  Option value
      */
+    #[Route(name: 'helloasso_history', pattern: '/logs[/{option:order|reset|page}/{value}]')]
     public function logs(
         Request $request,
         Response $response,
@@ -221,18 +249,13 @@ class HelloassoController extends AbstractPluginController
         string|int|null $value = null
     ): Response {
         $helloasso_history = new HelloassoHistory($this->zdb, $this->login, $this->preferences);
-        if ($this->session->helloasso !== null) {
-            $helloasso = $this->session->helloasso;
-            $this->session->helloasso = null;
-        } else {
-            $helloasso = $this->helloasso;
-        }
+        $helloasso = $this->helloasso;
 
         $filters = [];
         if (isset($this->session->filter_helloasso_history)) {
             $filters = $this->session->filter_helloasso_history;
         } else {
-            $filters = new HelloassoHistoryList();
+            $filters = new HelloassoHistoryList($this->preferences);
         }
 
         if (isset($request->getQueryParams()['nbshow'])) {
@@ -282,11 +305,12 @@ class HelloassoController extends AbstractPluginController
     /**
      * Filter
      */
+    #[Route(name: 'filter_helloasso_history', pattern: '/history/filter', methods: 'POST')]
     public function filter(Request $request, Response $response): Response
     {
         $post = $request->getParsedBody();
 
-        $filters = $this->session->filter_helloasso_history ?? new HelloassoHistoryList();
+        $filters = $this->session->filter_helloasso_history ?? new HelloassoHistoryList($this->preferences);
 
         if (isset($post['clear_filter'])) {
             $filters->reinit();
@@ -331,13 +355,13 @@ class HelloassoController extends AbstractPluginController
     /**
      * Preferences
      */
+    #[Route(name: 'helloasso_preferences', pattern: '/preferences')]
     public function preferences(Request $request, Response $response): Response
     {
-        if ($this->session->helloasso !== null) {
-            $helloasso = $this->session->helloasso;
-            $this->session->helloasso = null;
-        } else {
-            $helloasso = $this->helloasso;
+        $helloasso = $this->helloasso;
+        $kept = $this->pullFormValues('helloasso_preferences');
+        if ($kept !== null) {
+            $this->setPreferences($helloasso, $kept);
         }
 
         $amounts = $helloasso->getAllAmounts();
@@ -366,38 +390,13 @@ class HelloassoController extends AbstractPluginController
     /**
      * Store Preferences
      */
+    #[Route(name: 'store_helloasso_preferences', pattern: '/preferences', methods: 'POST')]
     public function storePreferences(Request $request, Response $response): Response
     {
         $post = $request->getParsedBody();
         $helloasso = $this->helloasso;
 
-        if ($this->login->isAdmin()) {
-            if (array_key_exists('helloasso_test_mode', $post)) {
-                $helloasso->setTestMode(enabled: true);
-            } else {
-                $helloasso->setTestMode(enabled: false);
-            }
-            if (array_key_exists('helloasso_sepa_option', $post)) {
-                $helloasso->setSepaOption(enabled: true);
-            } else {
-                $helloasso->setSepaOption(enabled: false);
-            }
-            if (isset($post['helloasso_organization_slug'])) {
-                $helloasso->setOrganizationSlug($post['helloasso_organization_slug']);
-            }
-            if (isset($post['helloasso_client_id'])) {
-                $helloasso->setClientId($post['helloasso_client_id']);
-            }
-            //secret is never displayed, an empty value keeps the current one
-            if (isset($post['helloasso_client_secret']) && trim($post['helloasso_client_secret']) !== '') {
-                $helloasso->setClientSecret(trim($post['helloasso_client_secret']));
-            }
-        }
-        if (isset($post['inactives'])) {
-            $helloasso->setInactives($post['inactives']);
-        } else {
-            $helloasso->unsetInactives();
-        }
+        $this->setPreferences($helloasso, $post);
 
         $stored = $helloasso->store();
         if ($stored) {
@@ -406,7 +405,9 @@ class HelloassoController extends AbstractPluginController
                 _T('Helloasso settings have been saved.', 'helloasso')
             );
         } else {
-            $this->session->helloasso = $helloasso;
+            //secret is never displayed again
+            unset($post['helloasso_client_secret']);
+            $this->keepFormValues('helloasso_preferences', $post);
             $this->flash->addMessage(
                 'error_detected',
                 _T('An error occurred saving helloasso settings.', 'helloasso')
@@ -425,8 +426,38 @@ class HelloassoController extends AbstractPluginController
     }
 
     /**
+     * Set settings from posted values
+     *
+     * @param Helloasso            $helloasso HelloAsso settings
+     * @param array<string, mixed> $post      Posted values
+     */
+    private function setPreferences(Helloasso $helloasso, array $post): void
+    {
+        if ($this->accessControl->can('helloasso:keys')) {
+            $helloasso->setTestMode(enabled: array_key_exists('helloasso_test_mode', $post));
+            $helloasso->setSepaOption(enabled: array_key_exists('helloasso_sepa_option', $post));
+            if (isset($post['helloasso_organization_slug'])) {
+                $helloasso->setOrganizationSlug($post['helloasso_organization_slug']);
+            }
+            if (isset($post['helloasso_client_id'])) {
+                $helloasso->setClientId($post['helloasso_client_id']);
+            }
+            //secret is never displayed, an empty value keeps the current one
+            if (isset($post['helloasso_client_secret']) && trim($post['helloasso_client_secret']) !== '') {
+                $helloasso->setClientSecret(trim($post['helloasso_client_secret']));
+            }
+        }
+        if (isset($post['inactives'])) {
+            $helloasso->setInactives($post['inactives']);
+        } else {
+            $helloasso->unsetInactives();
+        }
+    }
+
+    /**
      * Webhook
      */
+    #[Route(name: 'helloasso_webhook', pattern: '/webhook', methods: 'POST', requiresAuth: false)]
     public function webhook(Request $request, Response $response): Response
     {
         $body = $request->getBody();
@@ -501,10 +532,10 @@ class HelloassoController extends AbstractPluginController
                     'type_paiement_cotis'   => PaymentType::HELLOASSO,
                     'montant_cotis'         => $amount / 100,
                 ];
-                if ($this->preferences->pref_membership_ext != '') { //@phpstan-ignore-line
+                if ($this->preferences->pref_membership_ext != '') {
                     $contrib_args['ext'] = $this->preferences->pref_membership_ext;
                 }
-                $contrib = new Contribution($this->zdb, $this->login, $contrib_args);
+                $contrib = $this->factory->make(Contribution::class, ['args' => $contrib_args]);
 
                 // all goes well, we can proceed
                 if ($real_contrib) {
@@ -562,6 +593,7 @@ class HelloassoController extends AbstractPluginController
      * @param Request  $request  PSR Request
      * @param Response $response PSR Response
      */
+    #[Route(name: 'helloasso_success', pattern: '/success', requiresAuth: false)]
     public function returnUrl(Request $request, Response $response): Response
     {
         $query_params = $request->getQueryParams();
@@ -637,6 +669,7 @@ class HelloassoController extends AbstractPluginController
     /**
      * Back URL
      */
+    #[Route(name: 'helloasso_back', pattern: '/back', requiresAuth: false)]
     public function backUrl(Response $response): Response
     {
         $this->flash->addMessage(
@@ -651,6 +684,7 @@ class HelloassoController extends AbstractPluginController
     /**
      * Error URL
      */
+    #[Route(name: 'helloasso_error', pattern: '/error', requiresAuth: false)]
     public function errorUrl(Request $request, Response $response): Response
     {
         $helloasso_request = $request->getQueryParams();

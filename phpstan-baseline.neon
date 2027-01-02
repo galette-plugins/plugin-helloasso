@@ -1,0 +1,61 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Cognitive complexity for "GaletteHelloasso\\Controllers\\HelloassoController\:\:filter\(\)" is 22, keep it under 15$#'
+			identifier: complexity.functionLike
+			count: 1
+			path: lib/GaletteHelloasso/Controllers/HelloassoController.php
+
+		-
+			message: '#^Cognitive complexity for "GaletteHelloasso\\Controllers\\HelloassoController\:\:webhook\(\)" is 31, keep it under 15$#'
+			identifier: complexity.functionLike
+			count: 1
+			path: lib/GaletteHelloasso/Controllers/HelloassoController.php
+
+		-
+			message: '#^Function json_decode is unsafe to use\. It can return FALSE instead of throwing an exception\. Please add ''use function Safe\\json_decode;'' at the beginning of the file to use the variant provided by the ''thecodingmachine/safe'' library\.$#'
+			identifier: theCodingMachineSafe.function
+			count: 2
+			path: lib/GaletteHelloasso/Controllers/HelloassoController.php
+
+		-
+			message: '#^Class DateTime is unsafe to use\. Its methods can return FALSE instead of throwing an exception\. Please add ''use Safe\\DateTime;'' at the beginning of the file to use the variant provided by the ''thecodingmachine/safe'' library\.$#'
+			identifier: theCodingMachineSafe.class
+			count: 4
+			path: lib/GaletteHelloasso/Helloasso.php
+
+		-
+			message: '#^Function json_decode is unsafe to use\. It can return FALSE instead of throwing an exception\. Please add ''use function Safe\\json_decode;'' at the beginning of the file to use the variant provided by the ''thecodingmachine/safe'' library\.$#'
+			identifier: theCodingMachineSafe.function
+			count: 3
+			path: lib/GaletteHelloasso/Helloasso.php
+
+		-
+			message: '#^Function unserialize is unsafe to use\. It can return FALSE instead of throwing an exception\. Please add ''use function Safe\\unserialize;'' at the beginning of the file to use the variant provided by the ''thecodingmachine/safe'' library\.$#'
+			identifier: theCodingMachineSafe.function
+			count: 1
+			path: lib/GaletteHelloasso/HelloassoHistory.php
+
+		-
+			message: '#^Function json_decode is unsafe to use\. It can return FALSE instead of throwing an exception\. Please add ''use function Safe\\json_decode;'' at the beginning of the file to use the variant provided by the ''thecodingmachine/safe'' library\.$#'
+			identifier: theCodingMachineSafe.function
+			count: 2
+			path: tests/GaletteHelloasso/Controllers/tests/units/HelloassoController.php
+
+		-
+			message: '#^Function json_encode is unsafe to use\. It can return FALSE instead of throwing an exception\. Please add ''use function Safe\\json_encode;'' at the beginning of the file to use the variant provided by the ''thecodingmachine/safe'' library\.$#'
+			identifier: theCodingMachineSafe.function
+			count: 2
+			path: tests/GaletteHelloasso/Controllers/tests/units/HelloassoController.php
+
+		-
+			message: '#^Function putenv is unsafe to use\. It can return FALSE instead of throwing an exception\. Please add ''use function Safe\\putenv;'' at the beginning of the file to use the variant provided by the ''thecodingmachine/safe'' library\.$#'
+			identifier: theCodingMachineSafe.function
+			count: 2
+			path: tests/GaletteHelloasso/Controllers/tests/units/HelloassoController.php
+
+		-
+			message: '#^Function define is unsafe to use\. It can return FALSE instead of throwing an exception\. Please add ''use function Safe\\define;'' at the beginning of the file to use the variant provided by the ''thecodingmachine/safe'' library\.$#'
+			identifier: theCodingMachineSafe.function
+			count: 1
+			path: tests/TestsBootstrap.php
