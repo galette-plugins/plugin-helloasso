@@ -2,7 +2,7 @@
 
 /**
  * This file is part of Galette Helloasso plugin (https://galette-plugins.github.io/plugin-helloasso).
- * SPDX-FileCopyrightText: Copyright © 2025-2026 The Galette Team
+ * SPDX-FileCopyrightText: Copyright © 2025-2027 The Galette Team
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
