@@ -99,6 +99,36 @@ class HelloassoController extends AbstractPluginController
     }
 
     /**
+     * Throttle public form submissions
+     *
+     * @return int Seconds to wait before submitting again, 0 if the submission is accepted
+     */
+    private function throttleCheckout(AuthThrottle $throttle): int
+    {
+        $address = $this->helloasso->getUserIPAddress();
+        if ($this->login->isLogged() || $address === '') {
+            return 0;
+        }
+
+        // Asked before anything is done, so that a caller being refused costs
+        // nothing but a lookup
+        $delay = $throttle->getDelayForEvent(self::THROTTLE_SCOPE, $address);
+        if ($delay > 0) {
+            return $delay;
+        }
+
+        // The attempt is counted, not its outcome: what is limited is how many
+        // times the form can be submitted, whatever it answers
+        $throttle->recordEvent(
+            scope: self::THROTTLE_SCOPE,
+            identifier: $address,
+            attempts: 120,
+            window: 3600
+        );
+        return 0;
+    }
+
+    /**
      * Checkout form
      */
     #[Route(
@@ -113,35 +143,19 @@ class HelloassoController extends AbstractPluginController
         $helloasso_request = $request->getParsedBody();
         $helloasso = $this->helloasso;
 
-        $address = $helloasso->getUserIPAddress();
-
-        // Throttle public form submissions
-        if (!$this->login->isLogged() && $address !== '') {
-            // Asked before anything is done, so that a caller being refused costs
-            // nothing but a lookup
-            $delay = $throttle->getDelayForEvent(self::THROTTLE_SCOPE, $address);
-            if ($delay > 0) {
-                $this->flash->addMessage(
-                    'error_detected',
-                    sprintf(
-                        //TRANS: %1$d is the number of seconds to wait
-                        _T('Too many requests. Please try again in %1$d seconds.', 'helloasso'),
-                        $delay
-                    )
-                );
-                return $response
-                    ->withStatus(301)
-                    ->withHeader('Location', $this->routeparser->urlFor('helloasso_form'));
-            }
-
-            // The attempt is counted, not its outcome: what is limited is how many
-            // times the form can be submitted, whatever it answers
-            $throttle->recordEvent(
-                scope: self::THROTTLE_SCOPE,
-                identifier: $address,
-                attempts: 120,
-                window: 3600
+        $delay = $this->throttleCheckout($throttle);
+        if ($delay > 0) {
+            $this->flash->addMessage(
+                'error_detected',
+                sprintf(
+                    //TRANS: %1$d is the number of seconds to wait
+                    _T('Too many requests. Please try again in %1$d seconds.', 'helloasso'),
+                    $delay
+                )
             );
+            return $response
+                ->withStatus(301)
+                ->withHeader('Location', $this->routeparser->urlFor('helloasso_form'));
         }
 
         // Only reasons proposed to the current user can be paid
