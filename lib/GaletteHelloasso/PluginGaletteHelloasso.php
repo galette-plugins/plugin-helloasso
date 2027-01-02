@@ -204,7 +204,9 @@ class PluginGaletteHelloasso extends GalettePlugin implements
                 'route' => [
                     'name' => 'helloasso_form'
                 ],
-                'icon' => 'helloasso'
+                'icon' => 'helloasso',
+                //drawing displayed instead of the emoji, since Galette 2.0
+                'image' => 'images/dashboard.svg'
             ];
         }
         return $contents;
