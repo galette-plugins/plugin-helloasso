@@ -47,6 +47,12 @@ msgstr ""
 "Les informations Helloasso n'ont pas été renseignées. Veuillez demander à un "
 "administrateur de les ajouter dans les préférences du plugin."
 
+#. TRANS: %1$d is the number of seconds to wait
+#: ../lib/GaletteHelloasso/Controllers/HelloassoController.php:114
+#, php-format
+msgid "Too many requests. Please try again in %1$d seconds."
+msgstr "Trop de tentatives. Veuillez réessayer dans %1$d secondes."
+
 #: ../lib/GaletteHelloasso/Controllers/HelloassoController.php:105
 #: ../templates/default/helloasso_form.html.twig:96
 msgid "You have to select an option."
