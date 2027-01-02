@@ -1,14 +1,14 @@
 # English translations for PACKAGE package.
-# Copyright (C) 2026 THE PACKAGE'S COPYRIGHT HOLDER
+# Copyright (C) 2027 THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the PACKAGE package.
-# Automatically generated, 2026.
+# Automatically generated, 2027.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: translations@galette.eu\n"
-"POT-Creation-Date: 2026-10-08 12:13+0200\n"
-"PO-Revision-Date: 2026-10-08 12:13+0200\n"
+"POT-Creation-Date: 2027-01-02 01:24+0100\n"
+"PO-Revision-Date: 2027-01-02 01:24+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
 "Language: en_US\n"
@@ -17,11 +17,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: ../lib/GaletteHelloasso/Controllers/HelloassoController.php:60
+#: ../lib/GaletteHelloasso/Controllers/HelloassoController.php:63
 msgid "HelloAsso payment"
 msgstr "HelloAsso payment"
 
-#: ../lib/GaletteHelloasso/Controllers/HelloassoController.php:69
+#: ../lib/GaletteHelloasso/Controllers/HelloassoController.php:72
 msgid ""
 "<strong>Payment could not work</strong>: An error occurred (that has been "
 "logged) while loading Helloasso settings from the database.<br/>Please "
@@ -31,11 +31,11 @@ msgstr ""
 "logged) while loading Helloasso settings from the database.<br/>Please "
 "report the issue to the staff."
 
-#: ../lib/GaletteHelloasso/Controllers/HelloassoController.php:70
+#: ../lib/GaletteHelloasso/Controllers/HelloassoController.php:73
 msgid "Our apologies for the annoyance."
 msgstr "Our apologies for the annoyance."
 
-#: ../lib/GaletteHelloasso/Controllers/HelloassoController.php:77
+#: ../lib/GaletteHelloasso/Controllers/HelloassoController.php:80
 msgid ""
 "Helloasso details have not been defined. Please ask an administrator to add "
 "them in the plugin's settings."
@@ -43,17 +43,23 @@ msgstr ""
 "Helloasso details have not been defined. Please ask an administrator to add "
 "them in the plugin's settings."
 
-#: ../lib/GaletteHelloasso/Controllers/HelloassoController.php:105
+#. TRANS: %1$d is the number of seconds to wait
+#: ../lib/GaletteHelloasso/Controllers/HelloassoController.php:114
+#, php-format
+msgid "Too many requests. Please try again in %1$d seconds."
+msgstr "Too many requests. Please try again in %1$d seconds."
+
+#: ../lib/GaletteHelloasso/Controllers/HelloassoController.php:139
 #: ../templates/default/helloasso_form.html.twig:96
 msgid "You have to select an option."
 msgstr "You have to select an option."
 
-#: ../lib/GaletteHelloasso/Controllers/HelloassoController.php:120
+#: ../lib/GaletteHelloasso/Controllers/HelloassoController.php:154
 #: ../templates/default/helloasso_form.html.twig:102
 msgid "Please enter an amount."
 msgstr "Please enter an amount."
 
-#: ../lib/GaletteHelloasso/Controllers/HelloassoController.php:132
+#: ../lib/GaletteHelloasso/Controllers/HelloassoController.php:166
 #: ../templates/default/helloasso_form.html.twig:105
 msgid ""
 "The amount you've entered is lower than the minimum amount for the selected "
@@ -62,32 +68,32 @@ msgstr ""
 "The amount you've entered is lower than the minimum amount for the selected "
 "option. Please choose another option or change the amount."
 
-#: ../lib/GaletteHelloasso/Controllers/HelloassoController.php:156
+#: ../lib/GaletteHelloasso/Controllers/HelloassoController.php:190
 msgid "An error occurred redirecting to the checkout form."
 msgstr "An error occurred redirecting to the checkout form."
 
-#: ../lib/GaletteHelloasso/Controllers/HelloassoController.php:231
-#: ../lib/GaletteHelloasso/PluginGaletteHelloasso.php:55
+#: ../lib/GaletteHelloasso/Controllers/HelloassoController.php:265
+#: ../lib/GaletteHelloasso/PluginGaletteHelloasso.php:56
 msgid "Helloasso History"
 msgstr "Helloasso History"
 
-#: ../lib/GaletteHelloasso/Controllers/HelloassoController.php:313
+#: ../lib/GaletteHelloasso/Controllers/HelloassoController.php:347
 msgid "Helloasso Settings"
 msgstr "Helloasso Settings"
 
-#: ../lib/GaletteHelloasso/Controllers/HelloassoController.php:372
+#: ../lib/GaletteHelloasso/Controllers/HelloassoController.php:406
 msgid "Helloasso settings have been saved."
 msgstr "Helloasso settings have been saved."
 
-#: ../lib/GaletteHelloasso/Controllers/HelloassoController.php:378
+#: ../lib/GaletteHelloasso/Controllers/HelloassoController.php:412
 msgid "An error occurred saving helloasso settings."
 msgstr "An error occurred saving helloasso settings."
 
-#: ../lib/GaletteHelloasso/Controllers/HelloassoController.php:582
+#: ../lib/GaletteHelloasso/Controllers/HelloassoController.php:616
 msgid "HelloAsso payment done"
 msgstr "HelloAsso payment done"
 
-#: ../lib/GaletteHelloasso/Controllers/HelloassoController.php:610
+#: ../lib/GaletteHelloasso/Controllers/HelloassoController.php:644
 msgid ""
 "You are back here after clicking a return link from a HelloAsso page. You "
 "can proceed with a new payment if you wish."
@@ -95,7 +101,7 @@ msgstr ""
 "You are back here after clicking a return link from a HelloAsso page. You "
 "can proceed with a new payment if you wish."
 
-#: ../lib/GaletteHelloasso/Controllers/HelloassoController.php:625
+#: ../lib/GaletteHelloasso/Controllers/HelloassoController.php:659
 msgid "Helloasso payment failure"
 msgstr "Helloasso payment failure"
 
@@ -103,13 +109,13 @@ msgstr "Helloasso payment failure"
 msgid "None"
 msgstr "None"
 
-#: ../lib/GaletteHelloasso/PluginGaletteHelloasso.php:47
+#: ../lib/GaletteHelloasso/PluginGaletteHelloasso.php:48
 msgid "Helloasso"
 msgstr "Helloasso"
 
-#: ../lib/GaletteHelloasso/PluginGaletteHelloasso.php:82
-#: ../lib/GaletteHelloasso/PluginGaletteHelloasso.php:110
-#: ../lib/GaletteHelloasso/PluginGaletteHelloasso.php:128
+#: ../lib/GaletteHelloasso/PluginGaletteHelloasso.php:83
+#: ../lib/GaletteHelloasso/PluginGaletteHelloasso.php:115
+#: ../lib/GaletteHelloasso/PluginGaletteHelloasso.php:133
 msgid "HelloAsso payment form"
 msgstr "HelloAsso payment form"
 
